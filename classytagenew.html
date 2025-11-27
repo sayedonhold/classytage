@@ -1,0 +1,2597 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClassyTage - Premium Streetwear</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"><!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail, setPersistence, browserLocalPersistence, browserSessionPersistence } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+    import { getFirestore, collection, doc, setDoc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, query, where, orderBy, onSnapshot, serverTimestamp, arrayUnion, arrayRemove } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+    
+    const firebaseConfig = {
+      apiKey: "AIzaSyCBsKt3vMW6jt8FX1e6XCVOSPuSa37ui0I",
+      authDomain: "classy-tage.firebaseapp.com",
+      projectId: "classy-tage",
+      storageBucket: "classy-tage.firebasestorage.app",
+      messagingSenderId: "732382533658",
+      appId: "1:732382533658:web:e3028df715dc19030659a3",
+      measurementId: "G-XG4KZXR5LV"
+    };
+    
+    const app = initializeApp(firebaseConfig);
+    window.firebaseAuth = getAuth(app);
+    window.firebaseDb = getFirestore(app);
+    window.firebaseUtils = {
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      sendPasswordResetEmail,
+      setPersistence,
+      browserLocalPersistence,
+      browserSessionPersistence,
+      collection,
+      doc,
+      setDoc,
+      getDoc,
+      getDocs,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      query,
+      where,
+      orderBy,
+      onSnapshot,
+      serverTimestamp,
+      arrayUnion,
+      arrayRemove
+    };
+    
+    window.firebaseReady = true;
+    window.dispatchEvent(new Event('firebaseReady'));
+  </script>
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    html, body {
+      height: 100%;
+    }
+    
+    .brand-font {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    
+    .smooth-transition {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .glass-effect {
+      background: rgba(246, 251, 249, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(44, 92, 79, 0.1);
+      box-shadow: 0 8px 32px rgba(44, 92, 79, 0.1);
+    }
+    
+    .glass-dark {
+      background: rgba(246, 251, 249, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(44, 92, 79, 0.15);
+      box-shadow: 0 12px 40px rgba(44, 92, 79, 0.15);
+    }
+    
+    .product-card {
+      opacity: 0;
+      animation: fadeInUp 0.8s ease-out forwards;
+      will-change: transform, opacity;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(44, 92, 79, 0.12);
+    }
+    
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    .slide-in-right {
+      animation: slideInRight 1s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    
+    .fade-in {
+      animation: fadeIn 1.5s ease-out;
+    }
+    
+    .modal-backdrop {
+      backdrop-filter: blur(10px);
+      background: rgba(44, 92, 79, 0.4);
+    }
+    
+    .sidebar-panel {
+      box-shadow: 8px 0 40px rgba(44, 92, 79, 0.2);
+    }
+    
+    input:focus, select:focus, textarea:focus, button:focus {
+      outline: none;
+      border-color: #2c5c4f;
+      box-shadow: 0 0 0 3px rgba(44, 92, 79, 0.1);
+    }
+    
+    .icon-button {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .icon-button::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(44, 92, 79, 0.1);
+      transform: translate(-50%, -50%);
+      transition: width 0.5s, height 0.5s;
+    }
+    
+    .icon-button:hover::after {
+      width: 220%;
+      height: 220%;
+    }
+    
+    .hero-gradient {
+      background: linear-gradient(135deg, #d5ebe5 0%, #a9d6c9 50%, #67b6a0 100%);
+    }
+    
+    @media (max-width: 768px) {
+      .hero-text {
+        font-size: 2rem !important;
+      }
+    }
+    
+    .nav-transparent {
+      background: transparent;
+      transition: background 0.3s ease;
+    }
+    
+    .nav-scrolled {
+      background: transparent;
+    }
+    
+    .search-overlay {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.95);
+      width: 700px;
+      max-width: 90%;
+      background: rgba(246, 251, 249, 0.98);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 60px rgba(44, 92, 79, 0.2);
+      border-radius: 24px;
+      border: 1px solid rgba(44, 92, 79, 0.1);
+      z-index: 1001;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .search-overlay.active {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: all;
+    }
+    
+    .search-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 92, 79, 0.3);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    
+    .search-backdrop.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    
+    .hero-slider {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    
+    .hero-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    
+    .hero-slide.active {
+      opacity: 1;
+    }
+    
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 24px;
+    }
+    
+    .category-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .category-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 32px rgba(44, 92, 79, 0.15);
+    }
+    
+    .nav-links a {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #2c5c4f;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    .page-container {
+      display: none;
+    }
+    
+    .page-container.active {
+      display: block;
+    }
+    
+    .rank-badge {
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+    }
+    
+    .rank-badge.silver {
+      background: linear-gradient(135deg, #C0C0C0, #A8A8A8);
+    }
+    
+    .rank-badge.bronze {
+      background: linear-gradient(135deg, #CD7F32, #B8733E);
+    }
+    
+    .rank-badge.platinum {
+      background: linear-gradient(135deg, #E5E4E2, #BCC6CC);
+    }
+    
+    .rank-badge.diamond {
+      background: linear-gradient(135deg, #B9F2FF, #00D4FF);
+    }
+    
+    .whatsapp-button {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(37, 211, 102, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 45;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    
+    .whatsapp-button.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+    
+    .whatsapp-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 32px rgba(37, 211, 102, 0.5);
+    }
+    
+    .whatsapp-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 20px;
+      height: 20px;
+      background: #ff4444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: white;
+      border: 2px solid #e6f3ef;
+    }
+    
+    @media (max-width: 768px) {
+      .whatsapp-button {
+        bottom: 24px;
+        right: 24px;
+        width: 56px;
+        height: 56px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="w-full min-h-full" style="background: #e6f3ef;"><!-- Navigation Bar -->
+  <nav id="navbar" class="w-full fixed top-0 z-50 smooth-transition">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-24"><!-- Left: Menu & Search -->
+     <div class="flex items-center space-x-2"><button id="menuToggle" class="p-2 icon-button smooth-transition hover:bg-white hover:bg-opacity-20 rounded-lg">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" style="color: #2c5c4f;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button> <!-- Divider -->
+      <div class="w-px h-6 bg-gray-400 opacity-30"></div><button id="searchToggle" class="p-2 icon-button smooth-transition hover:bg-white hover:bg-opacity-20 rounded-lg">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" style="color: #2c5c4f;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+       </svg></button>
+     </div><!-- Center: Brand Name --> <a href="#" id="brandNameLink" class="absolute left-1/2 transform -translate-x-1/2"> <h1 id="brandName" class="brand-font text-4xl sm:text-5xl md:text-6xl font-black tracking-tight smooth-transition" style="color: #2c5c4f;">ClassyTage</h1></a> <!-- Right: Profile, Divider, Cart -->
+     <div class="flex items-center space-x-2"><button id="profileBtn" class="p-2 icon-button smooth-transition hover:bg-white hover:bg-opacity-20 rounded-lg">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" style="color: #2c5c4f;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+       </svg></button> <!-- Divider -->
+      <div class="w-px h-6 bg-gray-400 opacity-30"></div><button id="cartBtn" class="relative p-2 icon-button smooth-transition hover:bg-white hover:bg-opacity-20 rounded-lg">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" style="color: #2c5c4f;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+       </svg><span id="cartCount" class="absolute -top-1 -right-1 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center hidden" style="background: #2c5c4f;">0</span> </button>
+     </div>
+    </div><!-- Navigation Links -->
+    <div class="hidden md:flex items-center justify-center space-x-8 pb-3 nav-links"><a href="#" data-page="home" class="page-link text-sm font-medium smooth-transition" style="color: #2c5c4f;">HOME</a> <a href="#" data-page="new" class="page-link text-sm font-medium smooth-transition" style="color: #2c5c4f;">NEW</a> <a href="#" data-page="sale" class="page-link text-sm font-medium smooth-transition" style="color: #2c5c4f;">SALE</a> <a href="#" data-page="winter25" class="page-link text-sm font-medium smooth-transition" style="color: #2c5c4f;">WINTER 2025</a> <a href="#" data-page="collections" class="page-link text-sm font-medium smooth-transition" style="color: #2c5c4f;">COLLECTIONS</a> <a href="#" data-page="about" class="page-link text-sm font-medium smooth-transition" style="color: #2c5c4f;">ABOUT</a>
+    </div>
+   </div>
+  </nav><!-- Search Backdrop -->
+  <div id="searchBackdrop" class="search-backdrop"></div><!-- Search Overlay (Glass Effect) -->
+  <div id="searchOverlay" class="search-overlay">
+   <div class="p-8">
+    <div class="flex items-center justify-between mb-6">
+     <h3 class="text-2xl font-bold brand-font" style="color: #2c5c4f;">Search Products</h3><button id="closeSearch" class="p-2 icon-button rounded-lg hover:bg-white hover:bg-opacity-40">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" style="color: #2c5c4f;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div>
+    <div class="relative"><input type="text" id="searchInput" placeholder="Search for products, categories, styles..." class="w-full px-6 py-4 pr-12 border-2 rounded-2xl smooth-transition text-lg glass-effect" style="border-color: rgba(44, 92, 79, 0.2);">
+     <svg class="w-6 h-6 absolute right-4 top-1/2 transform -translate-y-1/2 opacity-40" fill="none" stroke="currentColor" viewbox="0 0 24 24" style="color: #2c5c4f;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+     </svg>
+    </div>
+    <div id="searchResults" class="mt-6 space-y-3 max-h-96 overflow-y-auto"><!-- Search results will appear here -->
+    </div>
+   </div>
+  </div><!-- Menu Sidebar (Glass Effect) -->
+  <div id="menuSidebar" class="fixed inset-y-0 left-0 w-80 glass-dark sidebar-panel z-50 transform -translate-x-full smooth-transition overflow-y-auto">
+   <div class="p-6">
+    <div class="flex justify-between items-center mb-8">
+     <h2 class="text-2xl font-bold brand-font" style="color: #2c5c4f;">Menu</h2><button id="closeMenu" class="p-2 icon-button">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" style="color: #2c5c4f;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div><!-- Navigation Links -->
+    <div class="mb-8">
+     <h3 class="text-xs font-semibold mb-4 uppercase tracking-wider opacity-60" style="color: #2c5c4f;">Pages</h3>
+     <div class="space-y-2"><a href="#" data-page="home" class="sidebar-link block py-3 px-4 rounded-lg smooth-transition hover:bg-white hover:bg-opacity-50 font-medium" style="color: #2c5c4f;">Home</a> <a href="#" data-page="new" class="sidebar-link block py-3 px-4 rounded-lg smooth-transition hover:bg-white hover:bg-opacity-50 font-medium" style="color: #2c5c4f;">New Arrivals</a> <a href="#" data-page="sale" class="sidebar-link block py-3 px-4 rounded-lg smooth-transition hover:bg-white hover:bg-opacity-50 font-medium" style="color: #2c5c4f;">Sale</a> <a href="#" data-page="winter25" class="sidebar-link block py-3 px-4 rounded-lg smooth-transition hover:bg-white hover:bg-opacity-50 font-medium" style="color: #2c5c4f;">Winter 2025</a> <a href="#" data-page="collections" class="sidebar-link block py-3 px-4 rounded-lg smooth-transition hover:bg-white hover:bg-opacity-50 font-medium" style="color: #2c5c4f;">All Collections</a> <a href="#" data-page="about" class="sidebar-link block py-3 px-4 rounded-lg smooth-transition hover:bg-white hover:bg-opacity-50 font-medium" style="color: #2c5c4f;">About Us</a>
+     </div>
+    </div>
+    <div class="border-t pt-6 mb-6" style="border-color: rgba(44, 92, 79, 0.2);">
+     <h3 class="text-xs font-semibold mb-4 uppercase tracking-wider opacity-60" style="color: #2c5c4f;">Filters</h3><!-- Sort -->
+     <div class="mb-6"><label class="block text-sm font-semibold mb-3" style="color: #2c5c4f;">Sort By</label> <select id="sortSelect" class="w-full px-4 py-2.5 border-2 rounded-lg smooth-transition glass-effect" style="border-color: rgba(44, 92, 79, 0.2);"> <option value="newest">Newest First</option> <option value="price-low">Price: Low to High</option> <option value="price-high">Price: High to Low</option> </select>
+     </div><!-- Gender Filter -->
+     <div class="mb-6"><label class="block text-sm font-semibold mb-3" style="color: #2c5c4f;">Gender</label>
+      <div class="space-y-2"><label class="flex items-center cursor-pointer p-2 rounded hover:bg-white hover:bg-opacity-50 smooth-transition"> <input type="checkbox" value="men" class="gender-filter mr-3 w-4 h-4"> <span>Men</span> </label> <label class="flex items-center cursor-pointer p-2 rounded hover:bg-white hover:bg-opacity-50 smooth-transition"> <input type="checkbox" value="women" class="gender-filter mr-3 w-4 h-4"> <span>Women</span> </label> <label class="flex items-center cursor-pointer p-2 rounded hover:bg-white hover:bg-opacity-50 smooth-transition"> <input type="checkbox" value="unisex" class="gender-filter mr-3 w-4 h-4"> <span>Unisex</span> </label>
+      </div>
+     </div><!-- Product Type Filter -->
+     <div class="mb-6"><label class="block text-sm font-semibold mb-3" style="color: #2c5c4f;">Product Type</label>
+      <div class="space-y-2 max-h-64 overflow-y-auto"><label class="flex items-center cursor-pointer p-2 rounded hover:bg-white hover:bg-opacity-50 smooth-transition"> <input type="checkbox" value="hoodie" class="type-filter mr-3 w-4 h-4"> <span>Hoodie</span> </label> <label class="flex items-center cursor-pointer p-2 rounded hover:bg-white hover:bg-opacity-50 smooth-transition"> <input type="checkbox" value="leather-jacket" class="type-filter mr-3 w-4 h-4"> <span>Leather Jacket</span> </label> <label class="flex items-center cursor-pointer p-2 rounded hover:bg-white hover:bg-opacity-50 smooth-transition"> <input type="checkbox" value="sweatshirt" class="type-filter mr-3 w-4 h-4"> <span>Sweatshirt</span> </label> <label class="flex items-center cursor-pointer p-2 rounded hover:bg-white hover:bg-opacity-50 smooth-transition"> <input type="checkbox" value="cardigan" class="type-filter mr-3 w-4 h-4"> <span>Cardigan</span> </label> <label class="flex items-center cursor-pointer p-2 rounded hover:bg-white hover:bg-opacity-50 smooth-transition"> <input type="checkbox" value="joggers" class="type-filter mr-3 w-4 h-4"> <span>Joggers</span> </label> <label class="flex items-center cursor-pointer p-2 rounded hover:bg-white hover:bg-opacity-50 smooth-transition"> <input type="checkbox" value="formal-pants" class="type-filter mr-3 w-4 h-4"> <span>Formal Pants</span> </label> <label class="flex items-center cursor-pointer p-2 rounded hover:bg-white hover:bg-opacity-50 smooth-transition"> <input type="checkbox" value="baggy-jeans" class="type-filter mr-3 w-4 h-4"> <span>Baggy Jeans</span> </label>
+      </div>
+     </div><button id="resetFilters" class="w-full py-3 px-4 border-2 rounded-lg smooth-transition hover:bg-white hover:bg-opacity-60 font-medium" style="border-color: rgba(44, 92, 79, 0.3);"> Reset Filters </button>
+    </div>
+   </div>
+  </div><!-- Menu Backdrop -->
+  <div id="menuBackdrop" class="fixed inset-0 bg-black bg-opacity-30 z-40 hidden smooth-transition"></div><!-- HOME PAGE -->
+  <div id="homePage" class="page-container active"><!-- Hero Section -->
+   <section id="heroSection" class="w-full hero-gradient relative overflow-hidden" style="min-height: 85%; padding-top: 160px; padding-bottom: 60px;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
+     <div class="w-full grid md:grid-cols-2 gap-12 items-center"><!-- Left: Text Content -->
+      <div class="z-10 text-center md:text-left fade-in">
+       <p id="estdYear" class="text-xs tracking-wider mb-3 opacity-70" style="color: #2c5c4f;">ESTD: 2024</p>
+       <h2 id="heroTitle" class="brand-font text-3xl md:text-4xl lg:text-5xl font-bold mb-6 slide-in-right leading-tight tracking-wide" style="color: #2c5c4f; letter-spacing: 0.05em;">BUILT FOR COMFORT<br>
+        STYLED FOR CLASS</h2>
+       <p id="heroSubtitle" class="text-base md:text-lg mb-8 opacity-80 max-w-md" style="color: #2c5c4f;">Premium streetwear crafted for the modern individual</p><button id="shopNowBtn" class="px-10 py-4 text-white rounded-full smooth-transition hover:shadow-2xl hover:scale-105 font-semibold text-lg" style="background: #2c5c4f;"> Shop Now </button>
+      </div><!-- Right: Slider -->
+      <div class="relative h-full flex items-center justify-center">
+       <div class="hero-slider relative w-full max-w-[500px]" style="height: 600px;">
+        <div class="hero-slide active"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&amp;h=800&amp;fit=crop&amp;q=80" alt="Classic Old Money Style">
+         <div class="absolute inset-0 rounded-2xl" style="background: linear-gradient(180deg, transparent 60%, rgba(230, 243, 239, 0.3) 100%);"></div>
+        </div>
+        <div class="hero-slide"><img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=600&amp;h=800&amp;fit=crop&amp;q=80" alt="Sophisticated Gentleman">
+         <div class="absolute inset-0 rounded-2xl" style="background: linear-gradient(180deg, transparent 60%, rgba(230, 243, 239, 0.3) 100%);"></div>
+        </div>
+        <div class="hero-slide"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&amp;h=800&amp;fit=crop&amp;q=80" alt="Elegant Fashion Portrait">
+         <div class="absolute inset-0 rounded-2xl" style="background: linear-gradient(180deg, transparent 60%, rgba(230, 243, 239, 0.3) 100%);"></div>
+        </div>
+        <div class="hero-slide"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&amp;h=800&amp;fit=crop&amp;q=80" alt="Timeless Aesthetic">
+         <div class="absolute inset-0 rounded-2xl" style="background: linear-gradient(180deg, transparent 60%, rgba(230, 243, 239, 0.3) 100%);"></div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Categories Section -->
+   <section class="w-full py-20" style="background: white;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-12">
+      <h2 id="categoriesTitle" class="text-3xl md:text-4xl font-bold mb-3" style="color: #2c5c4f;">Shop by Category</h2>
+     </div>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"><!-- Tops -->
+      <div class="category-card rounded-2xl overflow-hidden shadow-lg" style="background: linear-gradient(135deg, #a9d6c9 0%, #d5ebe5 100%);">
+       <div class="p-8 text-center">
+        <div class="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: rgba(44, 92, 79, 0.1);">
+         <svg class="w-10 h-10" fill="none" stroke="currentColor" viewbox="0 0 24 24" style="color: #2c5c4f;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+         </svg>
+        </div>
+        <h3 id="topsCategory" class="text-2xl font-bold mb-4" style="color: #2c5c4f;">Tops</h3>
+        <p class="text-sm mb-6 opacity-80" style="color: #2c5c4f;">Hoodies, Sweatshirts, T-Shirts</p><button class="px-6 py-2 text-white rounded-lg smooth-transition hover:scale-105" style="background: #2c5c4f;" onclick="filterByType('hoodie,sweatshirt')"> Explore </button>
+       </div>
+      </div><!-- Bottoms -->
+      <div class="category-card rounded-2xl overflow-hidden shadow-lg" style="background: linear-gradient(135deg, #67b6a0 0%, #a9d6c9 100%);">
+       <div class="p-8 text-center">
+        <div class="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: rgba(44, 92, 79, 0.1);">
+         <svg class="w-10 h-10" fill="none" stroke="currentColor" viewbox="0 0 24 24" style="color: #2c5c4f;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+         </svg>
+        </div>
+        <h3 id="bottomsCategory" class="text-2xl font-bold mb-4" style="color: #2c5c4f;">Bottoms</h3>
+        <p class="text-sm mb-6 opacity-80" style="color: #2c5c4f;">Jeans, Joggers, Formal Pants</p><button class="px-6 py-2 text-white rounded-lg smooth-transition hover:scale-105" style="background: #2c5c4f;" onclick="filterByType('joggers,formal-pants,baggy-jeans')"> Explore </button>
+       </div>
+      </div><!-- Outerwear -->
+      <div class="category-card rounded-2xl overflow-hidden shadow-lg" style="background: linear-gradient(135deg, #d5ebe5 0%, #a9d6c9 100%);">
+       <div class="p-8 text-center">
+        <div class="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: rgba(44, 92, 79, 0.1);">
+         <svg class="w-10 h-10" fill="none" stroke="currentColor" viewbox="0 0 24 24" style="color: #2c5c4f;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+         </svg>
+        </div>
+        <h3 id="outerwearCategory" class="text-2xl font-bold mb-4" style="color: #2c5c4f;">Outerwear</h3>
+        <p class="text-sm mb-6 opacity-80" style="color: #2c5c4f;">Jackets, Coats, Cardigans</p><button class="px-6 py-2 text-white rounded-lg smooth-transition hover:scale-105" style="background: #2c5c4f;" onclick="filterByType('leather-jacket,cardigan')"> Explore </button>
+       </div>
+      </div><!-- Accessories -->
+      <div class="category-card rounded-2xl overflow-hidden shadow-lg" style="background: linear-gradient(135deg, #a9d6c9 0%, #67b6a0 100%);">
+       <div class="p-8 text-center">
+        <div class="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center" style="background: rgba(44, 92, 79, 0.1);">
+         <svg class="w-10 h-10" fill="none" stroke="currentColor" viewbox="0 0 24 24" style="color: #2c5c4f;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+         </svg>
+        </div>
+        <h3 id="accessoriesCategory" class="text-2xl font-bold mb-4" style="color: #2c5c4f;">Accessories</h3>
+        <p class="text-sm mb-6 opacity-80" style="color: #2c5c4f;">Bags, Caps, Jewelry</p><button class="px-6 py-2 text-white rounded-lg smooth-transition hover:scale-105" style="background: #2c5c4f;"> Explore </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- New Arrivals Section -->
+   <section class="w-full py-20" style="background: #e6f3ef;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16">
+      <h2 id="arrivalsTitle" class="text-4xl md:text-5xl font-bold mb-3" style="color: #2c5c4f;">New Arrivals</h2>
+      <p id="arrivalsSubtitle" class="text-lg" style="color: #2c5c4f;">Discover our latest streetwear collection</p>
+     </div>
+     <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"><!-- Products will be rendered here -->
+     </div>
+    </div>
+   </section>
+  </div><!-- NEW PAGE -->
+  <div id="newPage" class="page-container" style="margin-top: 120px;">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4 text-center" style="color: #2c5c4f;">New Arrivals</h1>
+    <p class="text-center text-lg mb-12 opacity-80" style="color: #2c5c4f;">Fresh styles just dropped</p>
+    <div id="newProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"><!-- Products will be rendered here -->
+    </div>
+   </div>
+  </div><!-- SALE PAGE -->
+  <div id="salePage" class="page-container" style="margin-top: 120px;">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4 text-center" style="color: #2c5c4f;">Sale</h1>
+    <p class="text-center text-lg mb-12 opacity-80" style="color: #2c5c4f;">Up to 50% off on selected items</p>
+    <div id="saleProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"><!-- Products will be rendered here -->
+    </div>
+   </div>
+  </div><!-- WINTER 2025 PAGE -->
+  <div id="winter25Page" class="page-container" style="margin-top: 120px;">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4 text-center" style="color: #2c5c4f;">Winter 2025 Collection</h1>
+    <p class="text-center text-lg mb-12 opacity-80" style="color: #2c5c4f;">Stay warm, stay stylish</p>
+    <div id="winter25ProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"><!-- Products will be rendered here -->
+    </div>
+   </div>
+  </div><!-- COLLECTIONS PAGE -->
+  <div id="collectionsPage" class="page-container" style="margin-top: 120px;">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 class="text-4xl md:text-5xl font-bold mb-4 text-center" style="color: #2c5c4f;">All Collections</h1>
+    <p class="text-center text-lg mb-12 opacity-80" style="color: #2c5c4f;">Explore our complete catalog</p>
+    <div id="collectionsProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"><!-- Products will be rendered here -->
+    </div>
+   </div>
+  </div><!-- ABOUT PAGE -->
+  <div id="aboutPage" class="page-container" style="margin-top: 120px;">
+   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h1 id="aboutTitle" class="text-4xl md:text-5xl font-bold mb-6 text-center" style="color: #2c5c4f;">About ClassyTage</h1>
+    <p id="aboutDescription" class="text-center text-xl mb-16 opacity-80" style="color: #2c5c4f;">Your premium streetwear destination since 2024</p>
+    <div class="glass-dark rounded-3xl p-12 mb-12">
+     <h2 class="text-3xl font-bold mb-6" style="color: #2c5c4f;">Our Story</h2>
+     <p class="text-lg mb-6 leading-relaxed" style="color: #2c5c4f;">ClassyTage was founded with a simple mission: to bring premium streetwear to the modern individual who values both comfort and style. We believe that fashion should empower, not restrict.</p>
+     <p class="text-lg leading-relaxed" style="color: #2c5c4f;">Every piece in our collection is carefully curated to ensure the highest quality materials and craftsmanship. From classic hoodies to statement jackets, we've got you covered for any occasion.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 mb-12">
+     <div class="text-center glass-effect rounded-2xl p-8">
+      <div class="text-4xl font-bold mb-2" style="color: #2c5c4f;">
+       100%
+      </div>
+      <p class="text-sm opacity-80" style="color: #2c5c4f;">Quality Guarantee</p>
+     </div>
+     <div class="text-center glass-effect rounded-2xl p-8">
+      <div class="text-4xl font-bold mb-2" style="color: #2c5c4f;">
+       1000+
+      </div>
+      <p class="text-sm opacity-80" style="color: #2c5c4f;">Happy Customers</p>
+     </div>
+     <div class="text-center glass-effect rounded-2xl p-8">
+      <div class="text-4xl font-bold mb-2" style="color: #2c5c4f;">
+       24/7
+      </div>
+      <p class="text-sm opacity-80" style="color: #2c5c4f;">Customer Support</p>
+     </div>
+    </div>
+    <div class="glass-dark rounded-3xl p-12 mb-12">
+     <h2 class="text-3xl font-bold mb-8 text-center" style="color: #2c5c4f;">Contact Us</h2>
+     <div class="grid md:grid-cols-2 gap-8 mb-8">
+      <div>
+       <h3 class="text-xl font-semibold mb-3" style="color: #2c5c4f;">Email</h3>
+       <p id="contactEmail" class="text-lg" style="color: #2c5c4f;">classytage@gmail.com</p>
+      </div>
+      <div>
+       <h3 class="text-xl font-semibold mb-3" style="color: #2c5c4f;">Phone</h3>
+       <p id="contactPhone" class="text-lg" style="color: #2c5c4f;">+8801847086369</p>
+      </div>
+     </div>
+     <div class="text-center">
+      <h3 class="text-xl font-semibold mb-4" style="color: #2c5c4f;">Follow Us</h3>
+      <div class="flex justify-center space-x-6"><a href="https://instagram.com/classy.tage" target="_blank" rel="noopener noreferrer" class="p-4 rounded-full smooth-transition hover:scale-110" style="background: linear-gradient(135deg, #E1306C 0%, #C13584 50%, #833AB4 100%);">
+        <svg class="w-6 h-6" fill="white" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+        </svg></a> <a href="https://wa.me/8801647973100" target="_blank" rel="noopener noreferrer" class="p-4 rounded-full smooth-transition hover:scale-110" style="background: rgba(37, 211, 102, 0.95);">
+        <svg class="w-6 h-6" fill="white" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg></a> <a href="https://facebook.com/classytage" target="_blank" rel="noopener noreferrer" class="p-4 rounded-full smooth-transition hover:scale-110" style="background: rgba(24, 119, 242, 0.95);">
+        <svg class="w-6 h-6" fill="white" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+        </svg></a>
+      </div>
+     </div>
+    </div>
+    <div class="glass-dark rounded-3xl p-12">
+     <h2 class="text-3xl font-bold mb-8 text-center" style="color: #2c5c4f;">Customer Care</h2>
+     <div class="space-y-6">
+      <div>
+       <h3 class="text-xl font-semibold mb-2" style="color: #2c5c4f;">Shipping Information</h3>
+       <p id="shippingInfo" class="text-lg opacity-80" style="color: #2c5c4f;">Free shipping on orders over ৳3000. Standard delivery takes 3-5 business days.</p>
+      </div>
+      <div>
+       <h3 class="text-xl font-semibold mb-2" style="color: #2c5c4f;">Return Policy</h3>
+       <p id="returnPolicy" class="text-lg opacity-80" style="color: #2c5c4f;">30-day hassle-free returns. Items must be in original condition with tags attached.</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Footer -->
+  <footer class="w-full py-12" style="background: linear-gradient(135deg, #d5ebe5 0%, #a9d6c9 100%);">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-4 gap-8 mb-8">
+     <div>
+      <h3 class="brand-font text-2xl font-bold mb-4" style="color: #2c5c4f;">ClassyTage</h3>
+      <p id="aboutText" class="text-sm opacity-80" style="color: #2c5c4f;">Premium streetwear for the modern individual. Crafted with comfort and styled with class.</p>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-4" style="color: #2c5c4f;">Shop</h4>
+      <ul class="space-y-2 text-sm">
+       <li><a href="#" data-page="new" class="page-link opacity-80 hover:opacity-100 smooth-transition" style="color: #2c5c4f;">New Arrivals</a></li>
+       <li><a href="#" data-page="collections" class="page-link opacity-80 hover:opacity-100 smooth-transition" style="color: #2c5c4f;">Collections</a></li>
+       <li><a href="#" data-page="sale" class="page-link opacity-80 hover:opacity-100 smooth-transition" style="color: #2c5c4f;">Sale</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-4" style="color: #2c5c4f;">Customer Care</h4>
+      <ul class="space-y-2 text-sm">
+       <li><a href="#" data-page="about" class="page-link opacity-80 hover:opacity-100 smooth-transition" style="color: #2c5c4f;">Contact Us</a></li>
+       <li><a href="#" data-page="about" class="page-link opacity-80 hover:opacity-100 smooth-transition" style="color: #2c5c4f;">Shipping Info</a></li>
+       <li><a href="#" data-page="about" class="page-link opacity-80 hover:opacity-100 smooth-transition" style="color: #2c5c4f;">Returns</a></li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="font-semibold mb-4" style="color: #2c5c4f;">Connect</h4>
+      <ul class="space-y-2 text-sm">
+       <li><a href="#instagram" class="opacity-80 hover:opacity-100 smooth-transition" style="color: #2c5c4f;">Instagram</a></li>
+       <li><a href="#facebook" class="opacity-80 hover:opacity-100 smooth-transition" style="color: #2c5c4f;">Facebook</a></li>
+       <li><a href="#twitter" class="opacity-80 hover:opacity-100 smooth-transition" style="color: #2c5c4f;">Twitter</a></li>
+      </ul>
+     </div>
+    </div>
+    <div class="border-t pt-8 text-center text-sm opacity-70" style="color: #2c5c4f; border-color: rgba(44, 92, 79, 0.2);">
+     <p id="copyrightText">© 2024 ClassyTage. All rights reserved.</p>
+    </div>
+   </div>
+  </footer><!-- Product Detail Modal -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden">
+   <div class="modal-backdrop absolute inset-0" id="modalBackdrop"></div>
+   <div class="absolute inset-0 flex items-center justify-center p-4">
+    <div class="glass-effect rounded-3xl max-w-4xl w-full max-h-[95%] overflow-y-auto my-4 relative shadow-2xl"><button id="closeModal" class="sticky top-4 float-right mr-4 mt-4 p-3 bg-white rounded-full shadow-lg icon-button z-10">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+     <div class="p-6 md:p-10 clear-both">
+      <div class="grid md:grid-cols-2 gap-8"><!-- Product Images -->
+       <div><img id="modalMainImage" src="" alt="" class="w-full h-80 object-cover rounded-2xl mb-4 shadow-lg">
+        <div id="modalThumbnails" class="flex space-x-3 overflow-x-auto"><!-- Thumbnails -->
+        </div>
+       </div><!-- Product Details -->
+       <div>
+        <h3 id="modalProductName" class="text-2xl font-bold mb-3" style="color: #2c5c4f;"></h3>
+        <p id="modalProductPrice" class="text-xl font-semibold mb-4" style="color: #2c5c4f;"></p>
+        <div id="modalProductTags" class="flex flex-wrap gap-2 mb-6"><!-- Tags -->
+        </div>
+        <p id="modalProductDescription" class="text-gray-700 mb-6 leading-relaxed text-sm"></p><!-- Size Selection -->
+        <div class="mb-6"><label class="block text-sm font-semibold mb-3" style="color: #2c5c4f;">Select Size *</label>
+         <div id="sizeOptions" class="flex flex-wrap gap-2"><!-- Size buttons -->
+         </div>
+         <p id="sizeError" class="text-red-500 text-sm mt-2 hidden">Please select a size</p>
+        </div>
+        <div class="flex space-x-4"><button id="addToCartBtn" class="flex-1 py-3 text-white rounded-xl smooth-transition hover:shadow-xl hover:scale-105 flex items-center justify-center space-x-3 font-semibold text-sm" style="background: #2c5c4f;">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg><span>Add to Cart</span> </button> <button id="addToWishlistBtn" class="p-3 border-2 rounded-xl smooth-transition hover:bg-gray-50" style="border-color: #2c5c4f;">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" style="color: #2c5c4f;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg></button>
+        </div>
+       </div>
+      </div><!-- Reviews Section -->
+      <div class="mt-12">
+       <h4 class="text-xl font-bold mb-6" style="color: #2c5c4f;">Customer Reviews</h4>
+       <div id="reviewsList" class="space-y-4"><!-- Reviews will be rendered here -->
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Cart Modal -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden">
+   <div class="modal-backdrop absolute inset-0" id="cartBackdrop"></div>
+   <div class="absolute inset-0 flex items-center justify-center p-4">
+    <div class="glass-effect rounded-3xl max-w-3xl w-full max-h-[90%] overflow-y-auto relative shadow-2xl"><button id="closeCart" class="absolute top-6 right-6 p-3 bg-white rounded-full shadow-lg icon-button z-10">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+     <div class="p-8 md:p-12">
+      <h3 class="text-3xl font-bold mb-8" style="color: #2c5c4f;">Shopping Cart</h3>
+      <div id="cartItems" class="space-y-6 mb-8"><!-- Cart items will be rendered here -->
+      </div>
+      <div class="border-t pt-6" style="border-color: rgba(44, 92, 79, 0.2);">
+       <div class="flex justify-between items-center mb-4"><span class="text-lg" style="color: #2c5c4f;">Subtotal:</span> <span id="cartSubtotal" class="text-lg font-semibold" style="color: #2c5c4f;">৳0</span>
+       </div>
+       <div class="shipping-row flex justify-between items-center mb-4" style="display: none;"><span class="text-lg" style="color: #2c5c4f;">Shipping:</span> <span class="text-lg font-semibold" style="color: #2c5c4f;">৳100</span>
+       </div>
+       <div class="flex justify-between text-2xl font-bold mb-6 pt-4 border-t" style="color: #2c5c4f; border-color: rgba(44, 92, 79, 0.2);"><span>Total:</span> <span id="cartTotal">   100</span>
+       </div><button id="checkoutBtn" class="w-full py-4 text-white rounded-xl smooth-transition hover:shadow-xl hover:scale-105 font-semibold text-lg" style="background: #2c5c4f;"> Proceed to Checkout </button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Profile Modal -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden">
+   <div class="modal-backdrop absolute inset-0" id="profileBackdrop"></div>
+   <div class="absolute inset-0 flex items-center justify-center p-4">
+    <div class="glass-effect rounded-3xl max-w-md w-full max-h-[90%] overflow-y-auto relative shadow-2xl"><button id="closeProfile" class="absolute top-6 right-6 p-3 bg-white rounded-full shadow-lg icon-button z-10">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+     <div class="p-8 md:p-10">
+      <div id="profileContent"><!-- Login/Register Form or Profile Info -->
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Edit Profile Modal -->
+  <div id="editProfileModal" class="fixed inset-0 z-50 hidden">
+   <div class="modal-backdrop absolute inset-0" id="editProfileBackdrop"></div>
+   <div class="absolute inset-0 flex items-center justify-center p-4">
+    <div class="glass-effect rounded-3xl max-w-md w-full max-h-[90%] overflow-y-auto relative shadow-2xl"><button id="closeEditProfile" class="absolute top-6 right-6 p-3 bg-white rounded-full shadow-lg icon-button z-10">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+     <div class="p-8 md:p-10">
+      <h3 class="text-2xl font-bold mb-6" style="color: #2c5c4f;">Edit Profile</h3>
+      <form id="editProfileForm" class="space-y-4">
+       <div><label class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">Full Name</label> <input type="text" id="editName" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition" style="border-color: rgba(44, 92, 79, 0.2);" required>
+       </div>
+       <div><label class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">City</label> <select id="editCity" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition glass-effect" style="border-color: rgba(44, 92, 79, 0.2);" required> <option value="">Select City</option> </select>
+       </div>
+       <div><label class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">Phone</label> <input type="tel" id="editPhone" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition" style="border-color: rgba(44, 92, 79, 0.2);">
+       </div><button type="submit" class="w-full py-3 text-white rounded-xl smooth-transition hover:shadow-xl hover:scale-105 font-semibold" style="background: #2c5c4f;"> Save Changes </button>
+      </form>
+     </div>
+    </div>
+   </div>
+  </div><!-- Redeem Points Modal -->
+  <div id="redeemModal" class="fixed inset-0 z-50 hidden">
+   <div class="modal-backdrop absolute inset-0" id="redeemBackdrop"></div>
+   <div class="absolute inset-0 flex items-center justify-center p-4">
+    <div class="glass-effect rounded-3xl max-w-md w-full relative shadow-2xl"><button id="closeRedeem" class="absolute top-6 right-6 p-3 bg-white rounded-full shadow-lg icon-button z-10">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+     <div class="p-8 md:p-10">
+      <h3 class="text-2xl font-bold mb-6 text-center" style="color: #2c5c4f;">Redeem Points</h3>
+      <div class="text-center mb-8">
+       <p class="text-lg mb-2" style="color: #2c5c4f;">Your Points</p>
+       <p id="redeemPointsDisplay" class="text-5xl font-bold" style="color: #2c5c4f;">0</p>
+      </div>
+      <div class="space-y-4">
+       <div class="glass-dark p-6 rounded-xl cursor-pointer smooth-transition hover:scale-105" onclick="redeemDiscount(100, 5)">
+        <div class="flex justify-between items-center mb-2"><span class="font-bold text-lg" style="color: #2c5c4f;">5% Discount</span> <span class="text-sm opacity-70" style="color: #2c5c4f;">100 points</span>
+        </div>
+        <p class="text-sm opacity-80" style="color: #2c5c4f;">Get 5% off on your next order</p>
+       </div>
+       <div class="glass-dark p-6 rounded-xl cursor-pointer smooth-transition hover:scale-105" onclick="redeemDiscount(250, 10)">
+        <div class="flex justify-between items-center mb-2"><span class="font-bold text-lg" style="color: #2c5c4f;">10% Discount</span> <span class="text-sm opacity-70" style="color: #2c5c4f;">250 points</span>
+        </div>
+        <p class="text-sm opacity-80" style="color: #2c5c4f;">Get 10% off on your next order</p>
+       </div>
+       <div class="glass-dark p-6 rounded-xl cursor-pointer smooth-transition hover:scale-105" onclick="redeemDiscount(500, 20)">
+        <div class="flex justify-between items-center mb-2"><span class="font-bold text-lg" style="color: #2c5c4f;">20% Discount</span> <span class="text-sm opacity-70" style="color: #2c5c4f;">500 points</span>
+        </div>
+        <p class="text-sm opacity-80" style="color: #2c5c4f;">Get 20% off on your next order</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- Checkout Modal -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden">
+   <div class="modal-backdrop absolute inset-0" id="checkoutBackdrop"></div>
+   <div class="absolute inset-0 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-effect rounded-3xl max-w-2xl w-full my-8 relative shadow-2xl"><button id="closeCheckout" class="absolute top-6 right-6 p-3 bg-white rounded-full shadow-lg icon-button z-10">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+     <div class="p-8 md:p-12">
+      <h3 class="text-3xl font-bold mb-8 text-center" style="color: #2c5c4f;">Checkout</h3>
+      <form id="checkoutForm" class="space-y-6">
+       <div class="grid md:grid-cols-2 gap-6">
+        <div><label class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">Full Name *</label> <input type="text" id="checkoutName" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition" style="border-color: rgba(44, 92, 79, 0.2);" required>
+        </div>
+        <div><label class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">Phone Number *</label> <input type="tel" id="checkoutPhone" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition" style="border-color: rgba(44, 92, 79, 0.2);" required>
+        </div>
+       </div>
+       <div><label class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">Email Address *</label> <input type="email" id="checkoutEmail" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition" style="border-color: rgba(44, 92, 79, 0.2);" required>
+       </div>
+       <div><label class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">Delivery Address *</label> <textarea id="checkoutAddress" rows="3" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition" style="border-color: rgba(44, 92, 79, 0.2);" placeholder="House/Flat, Street, Area" required></textarea>
+       </div>
+       <div class="grid md:grid-cols-2 gap-6">
+        <div><label class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">City *</label> <select id="checkoutCity" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition glass-effect" style="border-color: rgba(44, 92, 79, 0.2);" required> <option value="">Select City</option> </select>
+        </div>
+        <div><label class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">Postal Code</label> <input type="text" id="checkoutPostal" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition" style="border-color: rgba(44, 92, 79, 0.2);">
+        </div>
+       </div>
+       <div><label class="block text-sm font-semibold mb-3" style="color: #2c5c4f;">Payment Method *</label>
+        <div class="space-y-3"><label class="flex items-center p-4 border-2 rounded-xl cursor-pointer smooth-transition hover:bg-white hover:bg-opacity-40" style="border-color: rgba(44, 92, 79, 0.2);"> <input type="radio" name="paymentMethod" value="cod" class="mr-3 w-5 h-5" required>
+          <div class="flex-1">
+           <p class="font-semibold" style="color: #2c5c4f;">Cash on Delivery</p>
+           <p class="text-sm opacity-70" style="color: #2c5c4f;">Pay when you receive your order</p>
+          </div></label> <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer smooth-transition hover:bg-white hover:bg-opacity-40" style="border-color: rgba(44, 92, 79, 0.2);"> <input type="radio" name="paymentMethod" value="bkash" class="mr-3 w-5 h-5">
+          <div class="flex-1">
+           <p class="font-semibold" style="color: #2c5c4f;">bKash</p>
+           <p class="text-sm opacity-70" style="color: #2c5c4f;">Pay via bKash mobile wallet</p>
+          </div></label> <label class="flex items-center p-4 border-2 rounded-xl cursor-pointer smooth-transition hover:bg-white hover:bg-opacity-40" style="border-color: rgba(44, 92, 79, 0.2);"> <input type="radio" name="paymentMethod" value="nagad" class="mr-3 w-5 h-5">
+          <div class="flex-1">
+           <p class="font-semibold" style="color: #2c5c4f;">Nagad</p>
+           <p class="text-sm opacity-70" style="color: #2c5c4f;">Pay via Nagad mobile wallet</p>
+          </div></label>
+        </div>
+       </div>
+       <div><label class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">Order Notes (Optional)</label> <textarea id="checkoutNotes" rows="2" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition" style="border-color: rgba(44, 92, 79, 0.2);" placeholder="Any special instructions for your order"></textarea>
+       </div>
+       <div class="border-t pt-6" style="border-color: rgba(44, 92, 79, 0.2);">
+        <div class="flex justify-between items-center mb-4"><span class="text-lg font-semibold" style="color: #2c5c4f;">Order Total:</span> <span id="checkoutTotal" class="text-2xl font-bold" style="color: #2c5c4f;">৳0</span>
+        </div><button type="submit" id="placeOrderBtn" class="w-full py-4 text-white rounded-xl smooth-transition hover:shadow-xl hover:scale-105 font-semibold text-lg" style="background: #2c5c4f;"> Place Order </button>
+       </div>
+      </form>
+     </div>
+    </div>
+   </div>
+  </div><!-- Order Success Modal -->
+  <div id="orderSuccessModal" class="fixed inset-0 z-50 hidden">
+   <div class="modal-backdrop absolute inset-0" id="successBackdrop"></div>
+   <div class="absolute inset-0 flex items-center justify-center p-4">
+    <div class="glass-effect rounded-3xl max-w-md w-full relative shadow-2xl">
+     <div class="p-8 md:p-10 text-center">
+      <div class="w-20 h-20 mx-auto mb-6 rounded-full flex items-center justify-center" style="background: rgba(44, 92, 79, 0.1);">
+       <svg class="w-10 h-10" fill="none" stroke="currentColor" viewbox="0 0 24 24" style="color: #2c5c4f;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+       </svg>
+      </div>
+      <h3 class="text-2xl font-bold mb-4" style="color: #2c5c4f;">Thank You for Your Order!</h3>
+      <p class="text-lg mb-6 leading-relaxed" style="color: #2c5c4f;">We appreciate your interest in ClassyTage. Our customer service team will contact you shortly to confirm your order details and arrange delivery.</p>
+      <p class="text-sm mb-8 opacity-80" style="color: #2c5c4f;">Order Reference: <span id="orderReference" class="font-bold">#CT-0000</span></p><button id="closeSuccess" class="w-full py-3 text-white rounded-xl smooth-transition hover:shadow-xl hover:scale-105 font-semibold" style="background: #2c5c4f;"> Continue Shopping </button>
+     </div>
+    </div>
+   </div>
+  </div><!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-8 right-8 px-8 py-4 rounded-xl shadow-2xl transform translate-y-32 smooth-transition z-50 text-white font-medium" style="background: #2c5c4f;">
+   <p id="toastMessage"></p>
+  </div><!-- Message Icon Button --> <button id="messageIcon" onclick="toggleSocialButtons()" class="fixed bottom-6 right-6 w-14 h-14 rounded-full flex items-center justify-center z-50 opacity-0 transform scale-0 shadow-xl" style="background: linear-gradient(135deg, #2c5c4f 0%, #67b6a0 100%); transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);">
+   <svg class="w-6 h-6 smooth-transition" fill="none" stroke="white" viewbox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+   </svg></button> <!-- Social Media Buttons (Hidden by default) -->
+  <div id="socialButtonsContainer" class="fixed bottom-6 right-6 flex flex-col-reverse items-end z-49" style="pointer-events: none;"><!-- WhatsApp Button --> <a href="#" id="whatsappButton" onclick="window.open('https://wa.me/8801847086369', '_blank'); return false;" class="social-btn w-11 h-11 rounded-full flex items-center justify-center shadow-lg mb-2 opacity-0 transform translate-x-20" style="background: rgba(37, 211, 102, 0.95); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: all;">
+    <svg class="w-6 h-6" fill="white" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg><span id="whatsappBadge" class="whatsapp-badge hidden">!</span> </a> <!-- Instagram Button --> <a href="https://instagram.com/classy.tage" target="_blank" rel="noopener noreferrer" class="social-btn w-11 h-11 rounded-full flex items-center justify-center shadow-lg mb-2 opacity-0 transform translate-x-20" style="background: linear-gradient(135deg, #E1306C 0%, #C13584 50%, #833AB4 100%); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55); transition-delay: 0.05s; pointer-events: all;">
+    <svg class="w-6 h-6" fill="white" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+    </svg></a> <!-- Facebook Button --> <a href="https://facebook.com/classytage" target="_blank" rel="noopener noreferrer" class="social-btn w-11 h-11 rounded-full flex items-center justify-center shadow-lg mb-2 opacity-0 transform translate-x-20" style="background: rgba(24, 119, 242, 0.95); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55); transition-delay: 0.1s; pointer-events: all;">
+    <svg class="w-6 h-6" fill="white" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+    </svg></a>
+  </div>
+  <style>
+    #socialButtonsContainer.expanded .social-btn {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    
+    #messageIcon:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 24px rgba(44, 92, 79, 0.4);
+    }
+    
+    @media (max-width: 768px) {
+      #messageIcon {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        right: 20px;
+      }
+      
+      #messageIcon svg {
+        width: 22px;
+        height: 22px;
+      }
+      
+      #socialButtonsContainer {
+        bottom: 20px;
+        right: 20px;
+      }
+      
+      .social-btn {
+        width: 44px !important;
+        height: 44px !important;
+      }
+      
+      .social-btn svg {
+        width: 20px !important;
+        height: 20px !important;
+      }
+    }
+  </style>
+  <script>
+    // Social Media Configuration
+    const WHATSAPP_NUMBER = '+8801847086369';
+    let socialVisible = false;
+    let socialExpanded = false;
+    
+    // Toggle social buttons
+    function toggleSocialButtons() {
+      const container = document.getElementById('socialButtonsContainer');
+      const msgIcon = document.getElementById('messageIcon');
+      
+      if (!socialVisible) {
+        socialVisible = true;
+        msgIcon.style.opacity = '1';
+        msgIcon.style.transform = 'scale(1)';
+      }
+      
+      socialExpanded = !socialExpanded;
+      if (socialExpanded) {
+        container.classList.add('expanded');
+        msgIcon.querySelector('svg').style.transform = 'rotate(45deg)';
+      } else {
+        container.classList.remove('expanded');
+        msgIcon.querySelector('svg').style.transform = 'rotate(0deg)';
+      }
+    }
+    
+    // Show message icon on first interaction
+    document.addEventListener('click', (e) => {
+      if (!socialVisible) {
+        socialVisible = true;
+        const msgIcon = document.getElementById('messageIcon');
+        msgIcon.style.opacity = '1';
+        msgIcon.style.transform = 'scale(1)';
+      }
+      
+      // Close social menu if clicked outside
+      if (socialExpanded && !e.target.closest('#socialButtonsContainer') && !e.target.closest('#messageIcon')) {
+        socialExpanded = false;
+        document.getElementById('socialButtonsContainer').classList.remove('expanded');
+        document.getElementById('messageIcon').querySelector('svg').style.transform = 'rotate(0deg)';
+      }
+    });
+    
+    // Update WhatsApp badge based on cart
+    function updateWhatsAppBadge() {
+      const cartItems = currentUser ? allCartItems.filter(item => item.userId === currentUser.uid) : guestCart;
+      const badge = document.getElementById('whatsappBadge');
+      if (cartItems.length > 0) {
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+    
+    // Bangladesh Cities
+    const bangladeshCities = [
+      'Dhaka', 'Chittagong', 'Sylhet', 'Rajshahi', 'Khulna', 'Barisal', 'Rangpur', 'Mymensingh',
+      'Comilla', 'Narayanganj', 'Gazipur', 'Bogra', 'Jessore', 'Dinajpur', 'Cox\'s Bazar',
+      'Pabna', 'Tangail', 'Faridpur', 'Narsingdi', 'Brahmanbaria'
+    ].sort();
+    
+    // Firebase & Local Storage Management
+    let guestCart = JSON.parse(localStorage.getItem('guestCart') || '[]');
+    let guestWishlist = JSON.parse(localStorage.getItem('guestWishlist') || '[]');
+    let authInitialized = false;
+    
+    function saveGuestCart() {
+      localStorage.setItem('guestCart', JSON.stringify(guestCart));
+    }
+    
+    function saveGuestWishlist() {
+      localStorage.setItem('guestWishlist', JSON.stringify(guestWishlist));
+    }
+    
+    async function mergeGuestDataToFirebase() {
+      if (!currentUser || !window.firebaseReady) return;
+      
+      // Merge cart items
+      for (const item of guestCart) {
+        item.user_email = currentUser.email;
+        item.user_name = currentUser.displayName || currentUser.email;
+        item.userId = currentUser.uid;
+        await window.dataSdk.create(item);
+      }
+      guestCart = [];
+      saveGuestCart();
+      
+      // Merge wishlist items
+      for (const item of guestWishlist) {
+        item.user_email = currentUser.email;
+        item.user_name = currentUser.displayName || currentUser.email;
+        item.userId = currentUser.uid;
+        await window.dataSdk.create(item);
+      }
+      guestWishlist = [];
+      saveGuestWishlist();
+    }
+    
+    // Initialize Firebase Auth Listener
+    async function initializeAuth() {
+      if (!window.firebaseReady || authInitialized) return;
+      
+      const { onAuthStateChanged } = window.firebaseUtils;
+      
+      onAuthStateChanged(window.firebaseAuth, async (user) => {
+        if (user) {
+          currentUser = user;
+          currentUser.name = user.displayName || user.email;
+          currentUser.city = '';
+          currentUser.phone = '';
+          
+          // Load user profile from Firestore
+          const { doc, getDoc } = window.firebaseUtils;
+          const userDoc = await getDoc(doc(window.firebaseDb, 'users', user.uid));
+          if (userDoc.exists()) {
+            const userData = userDoc.data();
+            currentUser.name = userData.name || user.displayName || user.email;
+            currentUser.city = userData.city || '';
+            currentUser.phone = userData.phone || '';
+            currentUser.points = userData.points || 0;
+            currentUser.totalSpent = userData.totalSpent || 0;
+            currentUser.ordersCount = userData.ordersCount || 0;
+          }
+          
+          await mergeGuestDataToFirebase();
+          updateCartUI();
+          updateWhatsAppLink();
+        } else {
+          currentUser = null;
+          updateCartUI();
+          updateWhatsAppLink();
+        }
+      });
+      
+      authInitialized = true;
+    }
+    
+    // Wait for Firebase to be ready
+    if (window.firebaseReady) {
+      initializeAuth();
+    } else {
+      window.addEventListener('firebaseReady', initializeAuth);
+    }
+    
+    // Reference products data
+    const referenceProducts = [
+      {
+        id: 'prod-001',
+        name: 'Premium Hoodie - Black',
+        price: 2990,
+        category: 'Streetwear',
+        type: 'hoodie',
+        gender: 'unisex',
+        images: [
+          'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800',
+          'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400'
+        ],
+        description: 'Premium cotton blend hoodie with a relaxed fit. Perfect for casual streetwear looks with exceptional comfort.',
+        sizes: ['S', 'M', 'L', 'XL', 'XXL']
+      },
+      {
+        id: 'prod-002',
+        name: 'Leather Biker Jacket',
+        price: 8990,
+        category: 'Outerwear',
+        type: 'leather-jacket',
+        gender: 'men',
+        images: [
+          'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800',
+          'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400'
+        ],
+        description: 'Genuine leather biker jacket with asymmetric zipper. Classic streetwear staple with premium craftsmanship.',
+        sizes: ['S', 'M', 'L', 'XL']
+      },
+      {
+        id: 'prod-003',
+        name: 'Oversized Sweatshirt',
+        price: 2490,
+        category: 'Streetwear',
+        type: 'sweatshirt',
+        gender: 'unisex',
+        images: [
+          'https://images.unsplash.com/photo-1578632292335-df3abbb0d586?w=800',
+          'https://images.unsplash.com/photo-1578632292335-df3abbb0d586?w=400'
+        ],
+        description: 'Soft cotton sweatshirt with oversized fit. Ideal for layering and comfortable everyday wear.',
+        sizes: ['M', 'L', 'XL', 'XXL']
+      },
+      {
+        id: 'prod-004',
+        name: 'Wool Blend Cardigan',
+        price: 3490,
+        category: 'Old Money',
+        type: 'cardigan',
+        gender: 'men',
+        images: [
+          'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=800',
+          'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400'
+        ],
+        description: 'Elegant wool blend cardigan with button closure. Perfect for sophisticated old money aesthetic.',
+        sizes: ['S', 'M', 'L', 'XL']
+      },
+      {
+        id: 'prod-005',
+        name: 'Tech Joggers',
+        price: 2190,
+        category: 'Streetwear',
+        type: 'joggers',
+        gender: 'unisex',
+        images: [
+          'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=800',
+          'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400'
+        ],
+        description: 'Lightweight technical joggers with tapered fit. Breathable fabric perfect for active lifestyle.',
+        sizes: ['S', 'M', 'L', 'XL', 'XXL']
+      },
+      {
+        id: 'prod-006',
+        name: 'Slim Formal Pants',
+        price: 2790,
+        category: 'Formal',
+        type: 'formal-pants',
+        gender: 'men',
+        images: [
+          'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=800',
+          'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400'
+        ],
+        description: 'Tailored slim-fit formal pants. Professional look with comfortable stretch fabric.',
+        sizes: ['30', '32', '34', '36', '38']
+      },
+      {
+        id: 'prod-007',
+        name: 'Wide Leg Baggy Jeans',
+        price: 3290,
+        category: 'Streetwear',
+        type: 'baggy-jeans',
+        gender: 'unisex',
+        images: [
+          'https://images.unsplash.com/photo-1542272454315-7f6c9b72e560?w=800',
+          'https://images.unsplash.com/photo-1542272454315-7f6c9b72e560?w=400'
+        ],
+        description: 'Classic baggy jeans with vintage wash. Relaxed fit perfect for streetwear styling.',
+        sizes: ['28', '30', '32', '34', '36']
+      },
+      {
+        id: 'prod-008',
+        name: 'Starboy Bomber Jacket',
+        price: 4590,
+        category: 'Starboy Style',
+        type: 'leather-jacket',
+        gender: 'men',
+        images: [
+          'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800',
+          'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400'
+        ],
+        description: 'Premium bomber jacket with satin finish. Signature starboy aesthetic with modern silhouette.',
+        sizes: ['S', 'M', 'L', 'XL']
+      }
+    ];
+    
+    // Sample reviews
+    const sampleReviews = [
+      {
+        productId: 'prod-001',
+        userName: 'Ahmed Hassan',
+        rating: 5,
+        text: 'Excellent quality hoodie! Very comfortable and true to size.',
+        date: '2024-12-15'
+      },
+      {
+        productId: 'prod-001',
+        userName: 'Nadia Rahman',
+        rating: 4,
+        text: 'Great hoodie, runs slightly large but love the oversized look.',
+        date: '2024-12-10'
+      }
+    ];
+    
+    // App State
+    let currentUser = null;
+    let selectedProduct = null;
+    let selectedSize = null;
+    let filteredProducts = [...referenceProducts];
+    let allCartItems = [];
+    let allWishlistItems = [];
+    let allUserData = [];
+    let currentFilters = {
+      gender: [],
+      type: [],
+      sort: 'newest',
+      search: ''
+    };
+    let currentPage = 'home';
+    
+    // User Ranking System
+    function getUserRank(points) {
+      if (points >= 1000) return { name: 'Diamond', class: 'diamond' };
+      if (points >= 500) return { name: 'Platinum', class: 'platinum' };
+      if (points >= 250) return { name: 'Gold', class: '' };
+      if (points >= 100) return { name: 'Silver', class: 'silver' };
+      return { name: 'Bronze', class: 'bronze' };
+    }
+    
+    function calculatePoints(totalSpent) {
+      return Math.floor(totalSpent / 100);
+    }
+    
+    // Hero Slider
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.hero-slide');
+    
+    function nextSlide() {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }
+    
+    setInterval(nextSlide, 4000);
+    
+    // Config
+    const defaultConfig = {
+      brand_name: 'ClassyTage',
+      tagline: 'BUILT FOR COMFORT STYLED FOR CLASS',
+      establishment_year: '2024',
+      hero_title: 'Elevate Your Street Style',
+      hero_subtitle: 'Premium streetwear crafted for the modern individual',
+      hero_cta_text: 'Shop Now',
+      categories_title: 'Shop by Category',
+      tops_category_title: 'Tops',
+      bottoms_category_title: 'Bottoms',
+      outerwear_category_title: 'Outerwear',
+      accessories_category_title: 'Accessories',
+      arrivals_title: 'New Arrivals',
+      arrivals_subtitle: 'Discover our latest streetwear collection',
+      about_title: 'About ClassyTage',
+      about_description: 'Your premium streetwear destination since 2024',
+      contact_email: 'classytage@gmail.com',
+      contact_phone: '+8801847086369',
+      shipping_info: 'Free shipping on orders over ৳3000. Standard delivery takes 3-5 business days.',
+      return_policy: '30-day hassle-free returns. Items must be in original condition with tags attached.',
+      about_text: 'Premium streetwear for the modern individual. Crafted with comfort and styled with class.',
+      copyright_text: '© 2024 ClassyTage. All rights reserved.',
+      background_color: '#e6f3ef',
+      surface_color: '#a9d6c9',
+      text_color: '#2c5c4f',
+      primary_action_color: '#2c5c4f',
+      secondary_action_color: '#67b6a0',
+      font_family: 'Inter',
+      font_size: 16
+    };
+    
+    // Data SDK Handler
+    const dataHandler = {
+      onDataChanged(data) {
+        allCartItems = data.filter(item => item.type === 'cart');
+        allWishlistItems = data.filter(item => item.type === 'wishlist');
+        allUserData = data.filter(item => item.type === 'user');
+        
+        if (currentUser) {
+          const userData = allUserData.find(u => u.user_email === currentUser.email);
+          if (userData) {
+            currentUser.points = userData.user_points || 0;
+            currentUser.totalSpent = userData.user_total_spent || 0;
+            currentUser.ordersCount = userData.user_orders_count || 0;
+          }
+        }
+        
+        updateCartUI();
+      }
+    };
+    
+    // Initialize SDKs
+    async function initializeApp() {
+      const dataInitResult = await window.dataSdk.init(dataHandler);
+      if (!dataInitResult.isOk) {
+        console.error('Data SDK initialization failed');
+      }
+      
+      await window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          const brandElements = document.querySelectorAll('#brandName');
+          brandElements.forEach(el => el.textContent = config.brand_name || defaultConfig.brand_name);
+          
+          document.getElementById('tagline').textContent = config.tagline || defaultConfig.tagline;
+          document.getElementById('estdYear').textContent = `ESTD: ${config.establishment_year || defaultConfig.establishment_year}`;
+          document.getElementById('heroTitle').textContent = config.hero_title || defaultConfig.hero_title;
+          document.getElementById('heroSubtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+          document.getElementById('shopNowBtn').textContent = config.hero_cta_text || defaultConfig.hero_cta_text;
+          document.getElementById('categoriesTitle').textContent = config.categories_title || defaultConfig.categories_title;
+          document.getElementById('topsCategory').textContent = config.tops_category_title || defaultConfig.tops_category_title;
+          document.getElementById('bottomsCategory').textContent = config.bottoms_category_title || defaultConfig.bottoms_category_title;
+          document.getElementById('outerwearCategory').textContent = config.outerwear_category_title || defaultConfig.outerwear_category_title;
+          document.getElementById('accessoriesCategory').textContent = config.accessories_category_title || defaultConfig.accessories_category_title;
+          document.getElementById('arrivalsTitle').textContent = config.arrivals_title || defaultConfig.arrivals_title;
+          document.getElementById('arrivalsSubtitle').textContent = config.arrivals_subtitle || defaultConfig.arrivals_subtitle;
+          document.getElementById('aboutTitle').textContent = config.about_title || defaultConfig.about_title;
+          document.getElementById('aboutDescription').textContent = config.about_description || defaultConfig.about_description;
+          document.getElementById('contactEmail').textContent = config.contact_email || defaultConfig.contact_email;
+          document.getElementById('contactPhone').textContent = config.contact_phone || defaultConfig.contact_phone;
+          document.getElementById('shippingInfo').textContent = config.shipping_info || defaultConfig.shipping_info;
+          document.getElementById('returnPolicy').textContent = config.return_policy || defaultConfig.return_policy;
+          document.getElementById('aboutText').textContent = config.about_text || defaultConfig.about_text;
+          document.getElementById('copyrightText').textContent = config.copyright_text || defaultConfig.copyright_text;
+          
+          const customFont = config.font_family || defaultConfig.font_family;
+          const baseFont = 'Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif';
+          document.body.style.fontFamily = `${customFont}, ${baseFont}`;
+          
+          const baseSize = config.font_size || defaultConfig.font_size;
+          document.body.style.fontSize = `${baseSize}px`;
+          
+          document.body.style.background = config.background_color || defaultConfig.background_color;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['brand_name', config.brand_name || defaultConfig.brand_name],
+          ['tagline', config.tagline || defaultConfig.tagline],
+          ['establishment_year', config.establishment_year || defaultConfig.establishment_year],
+          ['hero_title', config.hero_title || defaultConfig.hero_title],
+          ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+          ['hero_cta_text', config.hero_cta_text || defaultConfig.hero_cta_text],
+          ['categories_title', config.categories_title || defaultConfig.categories_title],
+          ['tops_category_title', config.tops_category_title || defaultConfig.tops_category_title],
+          ['bottoms_category_title', config.bottoms_category_title || defaultConfig.bottoms_category_title],
+          ['outerwear_category_title', config.outerwear_category_title || defaultConfig.outerwear_category_title],
+          ['accessories_category_title', config.accessories_category_title || defaultConfig.accessories_category_title],
+          ['arrivals_title', config.arrivals_title || defaultConfig.arrivals_title],
+          ['arrivals_subtitle', config.arrivals_subtitle || defaultConfig.arrivals_subtitle],
+          ['about_title', config.about_title || defaultConfig.about_title],
+          ['about_description', config.about_description || defaultConfig.about_description],
+          ['contact_email', config.contact_email || defaultConfig.contact_email],
+          ['contact_phone', config.contact_phone || defaultConfig.contact_phone],
+          ['shipping_info', config.shipping_info || defaultConfig.shipping_info],
+          ['return_policy', config.return_policy || defaultConfig.return_policy],
+          ['about_text', config.about_text || defaultConfig.about_text],
+          ['copyright_text', config.copyright_text || defaultConfig.copyright_text]
+        ])
+      });
+      
+      renderProducts(filteredProducts, 'productsGrid');
+      renderProducts(filteredProducts, 'newProductsGrid');
+      renderProducts(filteredProducts, 'saleProductsGrid');
+      renderProducts(filteredProducts, 'winter25ProductsGrid');
+      renderProducts(filteredProducts, 'collectionsProductsGrid');
+    }
+    
+    // Page Navigation
+    function navigateToPage(pageName) {
+      document.querySelectorAll('.page-container').forEach(page => {
+        page.classList.remove('active');
+      });
+      
+      const targetPage = document.getElementById(`${pageName}Page`);
+      if (targetPage) {
+        targetPage.classList.add('active');
+        currentPage = pageName;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+    
+    document.querySelectorAll('.page-link, .sidebar-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const page = link.dataset.page;
+        navigateToPage(page);
+        
+        // Close sidebar if open
+        document.getElementById('menuSidebar').style.transform = 'translateX(-100%)';
+        document.getElementById('menuBackdrop').classList.add('hidden');
+      });
+    });
+    
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('nav-scrolled');
+        navbar.classList.remove('nav-transparent');
+      } else {
+        navbar.classList.remove('nav-scrolled');
+        navbar.classList.add('nav-transparent');
+      }
+    });
+    
+    // Filter by type
+    window.filterByType = function(types) {
+      const typeArray = types.split(',');
+      currentFilters.type = typeArray;
+      applyFilters();
+      navigateToPage('collections');
+    };
+    
+    // Render Products
+    function renderProducts(products, gridId) {
+      const grid = document.getElementById(gridId);
+      if (!grid) return;
+      
+      grid.innerHTML = '';
+      
+      products.forEach((product, index) => {
+        const card = document.createElement('div');
+        card.className = 'product-card bg-white rounded-2xl shadow-lg overflow-hidden smooth-transition cursor-pointer';
+        card.style.animationDelay = `${index * 0.1}s`;
+        
+        card.innerHTML = `
+          <div class="relative overflow-hidden group">
+            <img src="${product.images[0]}" alt="${product.name}" class="w-full h-72 object-cover smooth-transition group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 smooth-transition"></div>
+            <button class="wishlist-btn absolute top-4 right-4 p-3 bg-white/90 backdrop-blur-sm rounded-full shadow-lg icon-button" data-product-id="${product.id}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #2c5c4f;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </button>
+            <div class="absolute top-4 left-4">
+              <span class="px-3 py-1.5 rounded-full text-xs font-bold backdrop-blur-md shadow-lg" style="background: rgba(255, 255, 255, 0.9); color: #2c5c4f;">${product.category}</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-3">
+              <div class="flex-1">
+                <h3 class="font-bold text-lg mb-1 leading-tight" style="color: #2c5c4f;">${product.name}</h3>
+                <p class="text-xs opacity-60 uppercase tracking-wide" style="color: #2c5c4f;">${product.type.replace('-', ' ')}</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between mb-4">
+              <p class="text-2xl font-bold" style="color: #2c5c4f;">৳${product.price.toLocaleString()}</p>
+              <div class="flex items-center space-x-1">
+                ${Array(5).fill(0).map((_, i) => `
+                  <svg class="w-4 h-4 ${i < 4 ? 'text-yellow-500' : 'text-gray-300'}" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                  </svg>
+                `).join('')}
+                <span class="text-xs ml-1 opacity-60" style="color: #2c5c4f;">(4.0)</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-3 py-1.5 rounded-lg text-xs font-semibold border-2" style="background: #f0f9f6; border-color: #a9d6c9; color: #2c5c4f;">
+                <span class="opacity-60">For:</span> ${product.gender.charAt(0).toUpperCase() + product.gender.slice(1)}
+              </span>
+              <span class="px-3 py-1.5 rounded-lg text-xs font-semibold" style="background: #67b6a0; color: white;">
+                ${product.sizes.length} Sizes Available
+              </span>
+            </div>
+            <button class="quick-add w-full py-3.5 text-white rounded-xl smooth-transition hover:shadow-2xl hover:scale-102 font-semibold text-sm flex items-center justify-center space-x-2" data-product-id="${product.id}" style="background: linear-gradient(135deg, #2c5c4f 0%, #3d7a68 100%);">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+              <span>View Details</span>
+            </button>
+          </div>
+        `;
+        
+        card.addEventListener('click', (e) => {
+          if (!e.target.closest('.wishlist-btn') && !e.target.closest('.quick-add')) {
+            openProductModal(product);
+          }
+        });
+        
+        grid.appendChild(card);
+      });
+      
+      document.querySelectorAll('.wishlist-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const productId = btn.dataset.productId;
+          toggleWishlist(productId);
+        });
+      });
+      
+      document.querySelectorAll('.quick-add').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const productId = btn.dataset.productId;
+          const product = referenceProducts.find(p => p.id === productId);
+          openProductModal(product);
+        });
+      });
+    }
+    
+    // Open Product Modal
+    function openProductModal(product) {
+      selectedProduct = product;
+      selectedSize = null;
+      
+      document.getElementById('modalMainImage').src = product.images[0];
+      document.getElementById('modalProductName').textContent = product.name;
+      document.getElementById('modalProductPrice').textContent = `৳${product.price.toLocaleString()}`;
+      document.getElementById('modalProductDescription').textContent = product.description;
+      
+      const tagsContainer = document.getElementById('modalProductTags');
+      tagsContainer.innerHTML = `
+        <span class="px-4 py-2 rounded-full text-sm font-medium" style="background: #a9d6c9; color: #2c5c4f;">${product.gender}</span>
+        <span class="px-4 py-2 rounded-full text-sm font-medium" style="background: #67b6a0; color: white;">${product.type}</span>
+        <span class="px-4 py-2 rounded-full text-sm font-medium" style="background: #d5ebe5; color: #2c5c4f;">${product.category}</span>
+      `;
+      
+      const thumbnailsContainer = document.getElementById('modalThumbnails');
+      thumbnailsContainer.innerHTML = '';
+      product.images.forEach((img, index) => {
+        const thumb = document.createElement('img');
+        thumb.src = img;
+        thumb.className = 'w-20 h-20 object-cover rounded-xl cursor-pointer smooth-transition hover:opacity-75 shadow-md';
+        thumb.addEventListener('click', () => {
+          document.getElementById('modalMainImage').src = img;
+        });
+        thumbnailsContainer.appendChild(thumb);
+      });
+      
+      const sizesContainer = document.getElementById('sizeOptions');
+      sizesContainer.innerHTML = '';
+      product.sizes.forEach(size => {
+        const sizeBtn = document.createElement('button');
+        sizeBtn.className = 'px-4 py-2 border-2 rounded-xl smooth-transition font-medium text-sm';
+        sizeBtn.style.borderColor = '#a9d6c9';
+        sizeBtn.textContent = size;
+        sizeBtn.addEventListener('click', () => {
+          document.querySelectorAll('#sizeOptions button').forEach(b => {
+            b.style.background = 'transparent';
+            b.style.color = 'inherit';
+            b.style.borderColor = '#a9d6c9';
+          });
+          sizeBtn.style.background = '#2c5c4f';
+          sizeBtn.style.color = 'white';
+          sizeBtn.style.borderColor = '#2c5c4f';
+          selectedSize = size;
+          document.getElementById('sizeError').classList.add('hidden');
+        });
+        sizesContainer.appendChild(sizeBtn);
+      });
+      
+      renderReviews(product.id);
+      
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+    
+    // Render Reviews
+    function renderReviews(productId) {
+      const reviewsList = document.getElementById('reviewsList');
+      const productReviews = sampleReviews.filter(r => r.productId === productId);
+      
+      if (productReviews.length === 0) {
+        reviewsList.innerHTML = '<p class="text-gray-500">No reviews yet. Be the first to review this product!</p>';
+        return;
+      }
+      
+      reviewsList.innerHTML = '';
+      productReviews.forEach(review => {
+        const reviewCard = document.createElement('div');
+        reviewCard.className = 'border-b pb-4';
+        reviewCard.style.borderColor = 'rgba(44, 92, 79, 0.2)';
+        reviewCard.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-semibold text-sm" style="color: #2c5c4f;">${review.userName}</span>
+            <span class="text-xs opacity-70" style="color: #2c5c4f;">${review.date}</span>
+          </div>
+          <div class="flex items-center mb-2">
+            ${Array(5).fill(0).map((_, i) => `
+              <svg class="w-4 h-4 ${i < review.rating ? 'text-yellow-500' : 'text-gray-300'}" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+            `).join('')}
+          </div>
+          <p class="text-sm" style="color: #2c5c4f;">${review.text}</p>
+        `;
+        reviewsList.appendChild(reviewCard);
+      });
+    }
+    
+    // Add to Cart
+    document.getElementById('addToCartBtn').addEventListener('click', async () => {
+      if (!selectedSize) {
+        document.getElementById('sizeError').classList.remove('hidden');
+        return;
+      }
+      
+      if (!currentUser) {
+        // Guest user - save to localStorage
+        const cartItem = {
+          type: 'cart',
+          product_id: selectedProduct.id,
+          product_name: selectedProduct.name,
+          product_price: selectedProduct.price,
+          product_image: selectedProduct.images[0],
+          product_category: selectedProduct.category,
+          product_type: selectedProduct.type,
+          product_gender: selectedProduct.gender,
+          selected_size: selectedSize,
+          quantity: 1,
+          timestamp: new Date().toISOString()
+        };
+        guestCart.push(cartItem);
+        saveGuestCart();
+        showToast('Added to cart! Please log in to checkout.');
+        document.getElementById('productModal').classList.add('hidden');
+        updateWhatsAppBadge();
+        return;
+      }
+      
+      const btn = document.getElementById('addToCartBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Adding...</span>';
+      
+      const cartItem = {
+        type: 'cart',
+        userId: currentUser.uid,
+        user_email: currentUser.email,
+        user_name: currentUser.name,
+        product_id: selectedProduct.id,
+        product_name: selectedProduct.name,
+        product_price: selectedProduct.price,
+        product_image: selectedProduct.images[0],
+        product_category: selectedProduct.category,
+        product_type: selectedProduct.type,
+        product_gender: selectedProduct.gender,
+        selected_size: selectedSize,
+        quantity: 1,
+        timestamp: new Date().toISOString()
+      };
+      
+      const result = await window.dataSdk.create(cartItem);
+      if (result.isOk) {
+        showToast('Added to cart!');
+        document.getElementById('productModal').classList.add('hidden');
+        updateWhatsAppBadge();
+      } else {
+        showToast('Failed to add to cart. Please try again.');
+      }
+      
+      btn.disabled = false;
+      btn.innerHTML = `
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+        </svg>
+        <span>Add to Cart</span>
+      `;
+    });
+    
+    // Toggle Wishlist
+    async function toggleWishlist(productId) {
+      const product = referenceProducts.find(p => p.id === productId);
+      
+      if (!currentUser) {
+        // Guest user - save to localStorage
+        const wishlistItem = {
+          type: 'wishlist',
+          product_id: product.id,
+          product_name: product.name,
+          product_price: product.price,
+          product_image: product.images[0],
+          timestamp: new Date().toISOString()
+        };
+        guestWishlist.push(wishlistItem);
+        saveGuestWishlist();
+        showToast('Added to wishlist! Please log in to save.');
+        return;
+      }
+      
+      const wishlistItem = {
+        type: 'wishlist',
+        userId: currentUser.uid,
+        user_email: currentUser.email,
+        user_name: currentUser.name,
+        product_id: product.id,
+        product_name: product.name,
+        product_price: product.price,
+        product_image: product.images[0],
+        timestamp: new Date().toISOString()
+      };
+      
+      const result = await window.dataSdk.create(wishlistItem);
+      if (result.isOk) {
+        showToast('Added to wishlist!');
+      } else {
+        showToast('Failed to add to wishlist');
+      }
+    }
+    
+    // Update Cart UI
+    function updateCartUI() {
+      const userCart = currentUser 
+        ? allCartItems.filter(item => item.userId === currentUser.uid) 
+        : guestCart;
+      const cartCount = document.getElementById('cartCount');
+      
+      if (userCart.length > 0) {
+        cartCount.textContent = userCart.length;
+        cartCount.classList.remove('hidden');
+      } else {
+        cartCount.classList.add('hidden');
+      }
+      
+      updateWhatsAppBadge();
+      
+      const cartItemsContainer = document.getElementById('cartItems');
+      cartItemsContainer.innerHTML = '';
+      
+      if (userCart.length === 0) {
+        cartItemsContainer.innerHTML = '<p class="text-gray-500 text-center py-12">Your cart is empty</p>';
+        document.getElementById('cartSubtotal').textContent = '৳0';
+        document.getElementById('cartTotal').textContent = '৳0';
+        document.querySelector('.shipping-row').style.display = 'none';
+        return;
+      }
+      
+      document.querySelector('.shipping-row').style.display = 'flex';
+      
+      let subtotal = 0;
+      userCart.forEach((item, index) => {
+        subtotal += item.product_price * (item.quantity || 1);
+        
+        const cartCard = document.createElement('div');
+        cartCard.className = 'flex items-center space-x-4 pb-6 border-b';
+        cartCard.style.borderColor = 'rgba(44, 92, 79, 0.2)';
+        const itemId = item.__backendId || `guest-${index}`;
+        cartCard.innerHTML = `
+          <img src="${item.product_image}" alt="${item.product_name}" class="w-20 h-20 object-cover rounded-xl flex-shrink-0">
+          <div class="flex-1 min-w-0">
+            <h4 class="font-semibold text-base truncate" style="color: #2c5c4f;">${item.product_name}</h4>
+            <p class="text-sm opacity-70" style="color: #2c5c4f;">Size: ${item.selected_size}</p>
+            <p class="text-sm font-semibold mt-1" style="color: #2c5c4f;">৳${item.product_price.toLocaleString()}</p>
+          </div>
+          <div class="flex items-center space-x-2 flex-shrink-0">
+            <button class="decrease-qty w-8 h-8 border-2 rounded-lg smooth-transition hover:bg-gray-50 flex items-center justify-center" data-id="${itemId}" data-index="${index}" style="border-color: #a9d6c9;">-</button>
+            <span class="font-medium w-8 text-center">${item.quantity || 1}</span>
+            <button class="increase-qty w-8 h-8 border-2 rounded-lg smooth-transition hover:bg-gray-50 flex items-center justify-center" data-id="${itemId}" data-index="${index}" style="border-color: #a9d6c9;">+</button>
+          </div>
+          <button class="remove-item p-2 text-red-500 hover:bg-red-50 rounded-lg smooth-transition flex-shrink-0" data-id="${itemId}" data-index="${index}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+            </svg>
+          </button>
+        `;
+        cartItemsContainer.appendChild(cartCard);
+      });
+      
+      const shipping = 100;
+      const total = subtotal + shipping;
+      
+      document.getElementById('cartSubtotal').textContent = `৳${subtotal.toLocaleString()}`;
+      document.getElementById('cartTotal').textContent = `৳${total.toLocaleString()}`;
+      
+      document.querySelectorAll('.increase-qty').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          const index = parseInt(btn.dataset.index);
+          const item = userCart[index];
+          
+          if (currentUser) {
+            item.quantity = (item.quantity || 1) + 1;
+            const result = await window.dataSdk.update(item);
+            if (!result.isOk) {
+              showToast('Failed to update quantity');
+            }
+          } else {
+            guestCart[index].quantity = (guestCart[index].quantity || 1) + 1;
+            saveGuestCart();
+            updateCartUI();
+          }
+          btn.disabled = false;
+        });
+      });
+      
+      document.querySelectorAll('.decrease-qty').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          const index = parseInt(btn.dataset.index);
+          const item = userCart[index];
+          
+          if ((item.quantity || 1) > 1) {
+            if (currentUser) {
+              item.quantity = (item.quantity || 1) - 1;
+              const result = await window.dataSdk.update(item);
+              if (!result.isOk) {
+                showToast('Failed to update quantity');
+              }
+            } else {
+              guestCart[index].quantity = (guestCart[index].quantity || 1) - 1;
+              saveGuestCart();
+              updateCartUI();
+            }
+          }
+          btn.disabled = false;
+        });
+      });
+      
+      document.querySelectorAll('.remove-item').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          const index = parseInt(btn.dataset.index);
+          const item = userCart[index];
+          
+          if (currentUser) {
+            const result = await window.dataSdk.delete(item);
+            if (!result.isOk) {
+              showToast('Failed to remove item');
+            }
+          } else {
+            guestCart.splice(index, 1);
+            saveGuestCart();
+            updateCartUI();
+          }
+          btn.disabled = false;
+        });
+      });
+    }
+    
+    // Search Functionality
+    document.getElementById('searchToggle').addEventListener('click', () => {
+      const overlay = document.getElementById('searchOverlay');
+      const backdrop = document.getElementById('searchBackdrop');
+      overlay.classList.add('active');
+      backdrop.classList.add('active');
+      document.getElementById('searchInput').focus();
+    });
+    
+    document.getElementById('closeSearch').addEventListener('click', () => {
+      document.getElementById('searchOverlay').classList.remove('active');
+      document.getElementById('searchBackdrop').classList.remove('active');
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchResults').innerHTML = '';
+    });
+    
+    document.getElementById('searchBackdrop').addEventListener('click', () => {
+      document.getElementById('searchOverlay').classList.remove('active');
+      document.getElementById('searchBackdrop').classList.remove('active');
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchResults').innerHTML = '';
+    });
+    
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase();
+      const results = document.getElementById('searchResults');
+      
+      if (query.length === 0) {
+        results.innerHTML = '';
+        return;
+      }
+      
+      const matches = referenceProducts.filter(p => 
+        p.name.toLowerCase().includes(query) ||
+        p.category.toLowerCase().includes(query) ||
+        p.type.toLowerCase().includes(query) ||
+        p.gender.toLowerCase().includes(query)
+      );
+      
+      if (matches.length === 0) {
+        results.innerHTML = '<p class="text-gray-500 py-4">No products found</p>';
+        return;
+      }
+      
+      results.innerHTML = matches.slice(0, 5).map(p => `
+        <div class="flex items-center space-x-4 p-4 rounded-xl hover:bg-white hover:bg-opacity-40 cursor-pointer smooth-transition" onclick="openProductFromSearch('${p.id}')">
+          <img src="${p.images[0]}" alt="${p.name}" class="w-16 h-16 object-cover rounded-lg">
+          <div class="flex-1">
+            <p class="font-medium" style="color: #2c5c4f;">${p.name}</p>
+            <p class="text-sm" style="color: #2c5c4f;">৳${p.price.toLocaleString()}</p>
+          </div>
+        </div>
+      `).join('');
+    });
+    
+    window.openProductFromSearch = function(productId) {
+      const product = referenceProducts.find(p => p.id === productId);
+      document.getElementById('searchOverlay').classList.remove('active');
+      document.getElementById('searchBackdrop').classList.remove('active');
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchResults').innerHTML = '';
+      openProductModal(product);
+    };
+    
+    // Apply Filters
+    function applyFilters() {
+      filteredProducts = referenceProducts.filter(product => {
+        const matchesGender = currentFilters.gender.length === 0 || currentFilters.gender.includes(product.gender);
+        const matchesType = currentFilters.type.length === 0 || currentFilters.type.includes(product.type);
+        
+        return matchesGender && matchesType;
+      });
+      
+      if (currentFilters.sort === 'price-low') {
+        filteredProducts.sort((a, b) => a.price - b.price);
+      } else if (currentFilters.sort === 'price-high') {
+        filteredProducts.sort((a, b) => b.price - a.price);
+      }
+      
+      renderProducts(filteredProducts, 'productsGrid');
+      renderProducts(filteredProducts, 'collectionsProductsGrid');
+    }
+    
+    document.querySelectorAll('.gender-filter').forEach(checkbox => {
+      checkbox.addEventListener('change', () => {
+        currentFilters.gender = Array.from(document.querySelectorAll('.gender-filter:checked')).map(cb => cb.value);
+        applyFilters();
+      });
+    });
+    
+    document.querySelectorAll('.type-filter').forEach(checkbox => {
+      checkbox.addEventListener('change', () => {
+        currentFilters.type = Array.from(document.querySelectorAll('.type-filter:checked')).map(cb => cb.value);
+        applyFilters();
+      });
+    });
+    
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      currentFilters.sort = e.target.value;
+      applyFilters();
+    });
+    
+    document.getElementById('resetFilters').addEventListener('click', () => {
+      document.querySelectorAll('.gender-filter, .type-filter').forEach(cb => cb.checked = false);
+      document.getElementById('sortSelect').value = 'newest';
+      currentFilters = { gender: [], type: [], sort: 'newest', search: '' };
+      applyFilters();
+    });
+    
+    // Profile Modal
+    async function openProfileModal() {
+      const profileContent = document.getElementById('profileContent');
+      
+      if (currentUser) {
+        const userOrders = allCartItems.filter(item => item.user_email === currentUser.email).length;
+        const userWishlist = allWishlistItems.filter(item => item.user_email === currentUser.email).length;
+        const rank = getUserRank(currentUser.points || 0);
+        
+        profileContent.innerHTML = `
+          <div class="text-center mb-8">
+            <div class="w-24 h-24 mx-auto mb-4 rounded-full flex items-center justify-center text-3xl font-bold text-white" style="background: linear-gradient(135deg, #2c5c4f, #67b6a0);">
+              ${currentUser.name.charAt(0).toUpperCase()}
+            </div>
+            <h3 class="text-2xl font-bold mb-2" style="color: #2c5c4f;">${currentUser.name}</h3>
+            <p class="text-sm mb-1" style="color: #2c5c4f;">${currentUser.email}</p>
+            <p class="text-sm mb-3" style="color: #2c5c4f;">${currentUser.city}, Bangladesh</p>
+            ${currentUser.phone ? `<p class="text-sm mb-3" style="color: #2c5c4f;">📱 ${currentUser.phone}</p>` : ''}
+            <span class="rank-badge ${rank.class}">${rank.name} Member</span>
+          </div>
+          
+          <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="text-center p-6 rounded-xl glass-effect">
+              <p class="text-3xl font-bold mb-1" style="color: #2c5c4f;">${currentUser.points || 0}</p>
+              <p class="text-sm opacity-70" style="color: #2c5c4f;">Points</p>
+            </div>
+            <div class="text-center p-6 rounded-xl glass-effect">
+              <p class="text-3xl font-bold mb-1" style="color: #2c5c4f;">${currentUser.ordersCount || 0}</p>
+              <p class="text-sm opacity-70" style="color: #2c5c4f;">Orders</p>
+            </div>
+          </div>
+          
+          <div class="space-y-3 mb-6">
+            <button id="editProfileBtn" class="w-full py-4 px-6 text-left rounded-xl smooth-transition hover:shadow-md flex items-center justify-between glass-effect">
+              <div class="flex items-center space-x-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #2c5c4f;">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                </svg>
+                <span class="font-medium" style="color: #2c5c4f;">Edit Profile</span>
+              </div>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #2c5c4f;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <button id="orderHistoryBtn" class="w-full py-4 px-6 text-left rounded-xl smooth-transition hover:shadow-md flex items-center justify-between glass-effect">
+              <div class="flex items-center space-x-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #2c5c4f;">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+                <span class="font-medium" style="color: #2c5c4f;">Order History</span>
+              </div>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #2c5c4f;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <button id="viewCartBtn" class="w-full py-4 px-6 text-left rounded-xl smooth-transition hover:shadow-md flex items-center justify-between glass-effect">
+              <div class="flex items-center space-x-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #2c5c4f;">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                </svg>
+                <span class="font-medium" style="color: #2c5c4f;">My Cart</span>
+                <span class="text-xs px-2 py-1 rounded-full" style="background: #2c5c4f; color: white;">${userOrders}</span>
+              </div>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #2c5c4f;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <button id="viewWishlistBtn" class="w-full py-4 px-6 text-left rounded-xl smooth-transition hover:shadow-md flex items-center justify-between glass-effect">
+              <div class="flex items-center space-x-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #2c5c4f;">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+                <span class="font-medium" style="color: #2c5c4f;">My Wishlist</span>
+                <span class="text-xs px-2 py-1 rounded-full" style="background: #2c5c4f; color: white;">${userWishlist}</span>
+              </div>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #2c5c4f;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <button id="redeemPointsBtn" class="w-full py-4 px-6 text-left rounded-xl smooth-transition hover:shadow-md flex items-center justify-between glass-effect">
+              <div class="flex items-center space-x-3">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #2c5c4f;">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span class="font-medium" style="color: #2c5c4f;">Redeem Points</span>
+              </div>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: #2c5c4f;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+          
+          <button id="logoutBtn" class="w-full py-4 border-2 rounded-xl smooth-transition hover:bg-gray-50 font-semibold" style="border-color: rgba(44, 92, 79, 0.3); color: #2c5c4f;">
+            Logout
+          </button>
+        `;
+        
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+          try {
+            const { signOut } = window.firebaseUtils;
+            await signOut(window.firebaseAuth);
+            currentUser = null;
+            document.getElementById('profileModal').classList.add('hidden');
+            showToast('Logged out successfully');
+            updateCartUI();
+          } catch (error) {
+            showToast('Logout failed: ' + error.message);
+          }
+        });
+        
+        document.getElementById('editProfileBtn').addEventListener('click', () => {
+          document.getElementById('profileModal').classList.add('hidden');
+          openEditProfileModal();
+        });
+        
+        document.getElementById('viewCartBtn').addEventListener('click', () => {
+          document.getElementById('profileModal').classList.add('hidden');
+          document.getElementById('cartModal').classList.remove('hidden');
+        });
+        
+        document.getElementById('redeemPointsBtn').addEventListener('click', () => {
+          document.getElementById('profileModal').classList.add('hidden');
+          openRedeemModal();
+        });
+        
+        document.getElementById('orderHistoryBtn').addEventListener('click', () => {
+          showToast('Order history feature coming soon!');
+        });
+        
+        document.getElementById('viewWishlistBtn').addEventListener('click', () => {
+          showToast('Wishlist view coming soon!');
+        });
+      } else {
+        profileContent.innerHTML = `
+          <div id="authToggle" class="flex rounded-xl p-1 mb-6 glass-effect">
+            <button id="loginTab" class="flex-1 py-3 rounded-lg font-semibold smooth-transition" style="background: #2c5c4f; color: white;">Login</button>
+            <button id="signupTab" class="flex-1 py-3 rounded-lg font-semibold smooth-transition" style="color: #2c5c4f;">Sign Up</button>
+          </div>
+          
+          <!-- Login Form -->
+          <form id="loginForm" class="space-y-5">
+            <h3 class="text-2xl font-bold mb-4 text-center" style="color: #2c5c4f;">Welcome Back</h3>
+            <div>
+              <label for="loginEmail" class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">Email *</label>
+              <input type="email" id="loginEmail" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition" style="border-color: rgba(44, 92, 79, 0.2);" required>
+            </div>
+            <div>
+              <label for="loginPassword" class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">Password *</label>
+              <input type="password" id="loginPassword" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition" style="border-color: rgba(44, 92, 79, 0.2);" required>
+            </div>
+            <div class="flex items-center justify-between">
+              <label class="flex items-center cursor-pointer">
+                <input type="checkbox" id="rememberMe" class="mr-2 w-4 h-4">
+                <span class="text-sm" style="color: #2c5c4f;">Remember me</span>
+              </label>
+              <button type="button" id="forgotPasswordBtn" class="text-sm font-semibold smooth-transition hover:underline" style="color: #2c5c4f;">
+                Forgot Password?
+              </button>
+            </div>
+            <button type="submit" id="loginSubmitBtn" class="w-full py-4 text-white rounded-xl smooth-transition hover:shadow-xl hover:scale-105 font-semibold text-lg" style="background: #2c5c4f;">
+              Login
+            </button>
+          </form>
+          
+          <!-- Sign Up Form -->
+          <form id="signupForm" class="space-y-5 hidden">
+            <h3 class="text-2xl font-bold mb-4 text-center" style="color: #2c5c4f;">Create Account</h3>
+            <div>
+              <label for="nameInput" class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">Full Name *</label>
+              <input type="text" id="nameInput" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition" style="border-color: rgba(44, 92, 79, 0.2);" required>
+            </div>
+            <div>
+              <label for="emailInput" class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">Email *</label>
+              <input type="email" id="emailInput" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition" style="border-color: rgba(44, 92, 79, 0.2);" required>
+            </div>
+            <div>
+              <label for="passwordInput" class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">Password (min. 6 characters) *</label>
+              <input type="password" id="passwordInput" minlength="6" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition" style="border-color: rgba(44, 92, 79, 0.2);" required>
+            </div>
+            <div>
+              <label for="cityInput" class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">City *</label>
+              <select id="cityInput" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition glass-effect" style="border-color: rgba(44, 92, 79, 0.2);" required>
+                <option value="">Select City</option>
+                ${bangladeshCities.map(city => `<option value="${city}">${city}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label for="phoneInput" class="block text-sm font-semibold mb-2" style="color: #2c5c4f;">Phone (Optional)</label>
+              <input type="tel" id="phoneInput" placeholder="+880" class="w-full px-4 py-3 border-2 rounded-xl smooth-transition" style="border-color: rgba(44, 92, 79, 0.2);">
+            </div>
+            <button type="submit" id="signupSubmitBtn" class="w-full py-4 text-white rounded-xl smooth-transition hover:shadow-xl hover:scale-105 font-semibold text-lg" style="background: #2c5c4f;">
+              Create Account
+            </button>
+          </form>
+        `;
+        
+        // Tab switching
+        document.getElementById('loginTab').addEventListener('click', () => {
+          document.getElementById('loginTab').style.background = '#2c5c4f';
+          document.getElementById('loginTab').style.color = 'white';
+          document.getElementById('signupTab').style.background = 'transparent';
+          document.getElementById('signupTab').style.color = '#2c5c4f';
+          document.getElementById('loginForm').classList.remove('hidden');
+          document.getElementById('signupForm').classList.add('hidden');
+        });
+        
+        document.getElementById('signupTab').addEventListener('click', () => {
+          document.getElementById('signupTab').style.background = '#2c5c4f';
+          document.getElementById('signupTab').style.color = 'white';
+          document.getElementById('loginTab').style.background = 'transparent';
+          document.getElementById('loginTab').style.color = '#2c5c4f';
+          document.getElementById('signupForm').classList.remove('hidden');
+          document.getElementById('loginForm').classList.add('hidden');
+        });
+        
+        // Forgot Password
+        document.getElementById('forgotPasswordBtn').addEventListener('click', async () => {
+          const email = document.getElementById('loginEmail').value;
+          if (!email) {
+            showToast('Please enter your email address first');
+            return;
+          }
+          
+          try {
+            const { sendPasswordResetEmail } = window.firebaseUtils;
+            await sendPasswordResetEmail(window.firebaseAuth, email);
+            showToast('Password reset email sent! Check your inbox.');
+          } catch (error) {
+            showToast('Error: ' + error.message);
+          }
+        });
+        
+        // Login Form
+        const loginFormHandler = async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById('loginSubmitBtn');
+          btn.disabled = true;
+          btn.textContent = 'Logging in...';
+          
+          const email = document.getElementById('loginEmail').value;
+          const password = document.getElementById('loginPassword').value;
+          const rememberMe = document.getElementById('rememberMe').checked;
+          
+          try {
+            if (!window.firebaseReady) {
+              throw new Error('Firebase not ready. Please wait a moment.');
+            }
+            
+            const { signInWithEmailAndPassword, setPersistence, browserLocalPersistence, browserSessionPersistence } = window.firebaseUtils;
+            
+            // Set persistence based on remember me
+            await setPersistence(window.firebaseAuth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
+            
+            await signInWithEmailAndPassword(window.firebaseAuth, email, password);
+            
+            document.getElementById('profileModal').classList.add('hidden');
+            showToast('Welcome back to ClassyTage!');
+          } catch (error) {
+            showToast('Login failed: ' + error.message);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Login';
+          }
+        };
+        
+        document.getElementById('loginForm').addEventListener('submit', loginFormHandler);
+        
+        // Sign Up Form
+        const signupFormHandler = async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById('signupSubmitBtn');
+          btn.disabled = true;
+          btn.textContent = 'Creating account...';
+          
+          const name = document.getElementById('nameInput').value;
+          const email = document.getElementById('emailInput').value;
+          const password = document.getElementById('passwordInput').value;
+          const city = document.getElementById('cityInput').value;
+          const phone = document.getElementById('phoneInput').value;
+          
+          try {
+            if (!window.firebaseReady) {
+              throw new Error('Firebase not ready. Please wait a moment.');
+            }
+            
+            const { createUserWithEmailAndPassword } = window.firebaseUtils;
+            const userCredential = await createUserWithEmailAndPassword(window.firebaseAuth, email, password);
+            const user = userCredential.user;
+            
+            // Save user profile to Firestore
+            const { doc, setDoc } = window.firebaseUtils;
+            await setDoc(doc(window.firebaseDb, 'users', user.uid), {
+              name,
+              email,
+              city,
+              phone,
+              points: 0,
+              totalSpent: 0,
+              ordersCount: 0,
+              createdAt: new Date().toISOString()
+            });
+            
+            document.getElementById('profileModal').classList.add('hidden');
+            showToast(`Welcome to ClassyTage, ${name}!`);
+          } catch (error) {
+            showToast('Sign up failed: ' + error.message);
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Create Account';
+          }
+        };
+        
+        document.getElementById('signupForm').addEventListener('submit', signupFormHandler);
+      }
+      
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+    
+    // Edit Profile Modal
+    function openEditProfileModal() {
+      document.getElementById('editName').value = currentUser.name;
+      
+      const citySelect = document.getElementById('editCity');
+      citySelect.innerHTML = '<option value="">Select City</option>' + 
+        bangladeshCities.map(city => `<option value="${city}" ${city === currentUser.city ? 'selected' : ''}>${city}</option>`).join('');
+      
+      document.getElementById('editPhone').value = currentUser.phone || '';
+      
+      document.getElementById('editProfileModal').classList.remove('hidden');
+    }
+    
+    document.getElementById('editProfileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      currentUser.name = document.getElementById('editName').value;
+      currentUser.city = document.getElementById('editCity').value;
+      currentUser.phone = document.getElementById('editPhone').value;
+      
+      const userData = allUserData.find(u => u.user_email === currentUser.email);
+      if (userData) {
+        userData.user_name = currentUser.name;
+        userData.user_city = currentUser.city;
+        userData.user_phone = currentUser.phone;
+        await window.dataSdk.update(userData);
+      }
+      
+      document.getElementById('editProfileModal').classList.add('hidden');
+      showToast('Profile updated successfully!');
+    });
+    
+    document.getElementById('closeEditProfile').addEventListener('click', () => {
+      document.getElementById('editProfileModal').classList.add('hidden');
+    });
+    
+    document.getElementById('editProfileBackdrop').addEventListener('click', () => {
+      document.getElementById('editProfileModal').classList.add('hidden');
+    });
+    
+    // Redeem Points Modal
+    function openRedeemModal() {
+      document.getElementById('redeemPointsDisplay').textContent = currentUser.points || 0;
+      document.getElementById('redeemModal').classList.remove('hidden');
+    }
+    
+    window.redeemDiscount = async function(pointsCost, discountPercent) {
+      if ((currentUser.points || 0) < pointsCost) {
+        showToast('Not enough points!');
+        return;
+      }
+      
+      currentUser.points -= pointsCost;
+      
+      const userData = allUserData.find(u => u.user_email === currentUser.email);
+      if (userData) {
+        userData.user_points = currentUser.points;
+        await window.dataSdk.update(userData);
+      }
+      
+      document.getElementById('redeemModal').classList.add('hidden');
+      showToast(`${discountPercent}% discount applied! Code: CLASSYTAGE${discountPercent}`);
+    };
+    
+    document.getElementById('closeRedeem').addEventListener('click', () => {
+      document.getElementById('redeemModal').classList.add('hidden');
+    });
+    
+    document.getElementById('redeemBackdrop').addEventListener('click', () => {
+      document.getElementById('redeemModal').classList.add('hidden');
+    });
+    
+    // Show Toast
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      toastMessage.textContent = message;
+      toast.style.transform = 'translateY(0)';
+      
+      setTimeout(() => {
+        toast.style.transform = 'translateY(8rem)';
+      }, 3000);
+    }
+    
+    // Menu Toggle
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      const sidebar = document.getElementById('menuSidebar');
+      const backdrop = document.getElementById('menuBackdrop');
+      
+      const isOpen = sidebar.style.transform === 'translateX(0%)';
+      sidebar.style.transform = isOpen ? 'translateX(-100%)' : 'translateX(0%)';
+      
+      if (isOpen) {
+        backdrop.classList.add('hidden');
+      } else {
+        backdrop.classList.remove('hidden');
+      }
+    });
+    
+    document.getElementById('closeMenu').addEventListener('click', () => {
+      document.getElementById('menuSidebar').style.transform = 'translateX(-100%)';
+      document.getElementById('menuBackdrop').classList.add('hidden');
+    });
+    
+    document.getElementById('menuBackdrop').addEventListener('click', () => {
+      document.getElementById('menuSidebar').style.transform = 'translateX(-100%)';
+      document.getElementById('menuBackdrop').classList.add('hidden');
+    });
+    
+    // Event Listeners
+    document.getElementById('closeModal').addEventListener('click', () => {
+      document.getElementById('productModal').classList.add('hidden');
+    });
+    
+    document.getElementById('modalBackdrop').addEventListener('click', () => {
+      document.getElementById('productModal').classList.add('hidden');
+    });
+    
+    document.getElementById('cartBtn').addEventListener('click', () => {
+      document.getElementById('cartModal').classList.remove('hidden');
+    });
+    
+    document.getElementById('closeCart').addEventListener('click', () => {
+      document.getElementById('cartModal').classList.add('hidden');
+    });
+    
+    document.getElementById('cartBackdrop').addEventListener('click', () => {
+      document.getElementById('cartModal').classList.add('hidden');
+    });
+    
+    // Checkout Button
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (!currentUser) {
+        showToast('Please log in to checkout');
+        document.getElementById('cartModal').classList.add('hidden');
+        openProfileModal();
+        return;
+      }
+      
+      const userCart = allCartItems.filter(item => item.user_email === currentUser.email);
+      if (userCart.length === 0) {
+        showToast('Your cart is empty');
+        return;
+      }
+      
+      // Populate checkout form
+      document.getElementById('checkoutName').value = currentUser.name || '';
+      document.getElementById('checkoutEmail').value = currentUser.email || '';
+      document.getElementById('checkoutPhone').value = currentUser.phone || '';
+      
+      const citySelect = document.getElementById('checkoutCity');
+      citySelect.innerHTML = '<option value="">Select City</option>' + 
+        bangladeshCities.map(city => `<option value="${city}" ${city === currentUser.city ? 'selected' : ''}>${city}</option>`).join('');
+      
+      const subtotal = userCart.reduce((sum, item) => sum + (item.product_price * item.quantity), 0);
+      const shipping = 100;
+      document.getElementById('checkoutTotal').textContent = `৳${(subtotal + shipping).toLocaleString()}`;
+      
+      document.getElementById('cartModal').classList.add('hidden');
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    });
+    
+    // Checkout Form Submission
+    document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('placeOrderBtn');
+      btn.disabled = true;
+      btn.textContent = 'Processing...';
+      
+      const userCart = allCartItems.filter(item => item.user_email === currentUser.email);
+      const subtotal = userCart.reduce((sum, item) => sum + (item.product_price * item.quantity), 0);
+      const shipping = 100;
+      const total = subtotal + shipping;
+      
+      const orderData = {
+        type: 'order',
+        order_id: `CT-${Date.now()}`,
+        user_email: currentUser.email,
+        user_name: document.getElementById('checkoutName').value,
+        user_phone: document.getElementById('checkoutPhone').value,
+        delivery_address: document.getElementById('checkoutAddress').value,
+        delivery_city: document.getElementById('checkoutCity').value,
+        postal_code: document.getElementById('checkoutPostal').value,
+        payment_method: document.querySelector('input[name="paymentMethod"]:checked').value,
+        order_notes: document.getElementById('checkoutNotes').value,
+        order_items: JSON.stringify(userCart),
+        order_subtotal: subtotal,
+        order_shipping: shipping,
+        order_total: total,
+        order_status: 'Pending',
+        timestamp: new Date().toISOString()
+      };
+      
+      const result = await window.dataSdk.create(orderData);
+      
+      if (result.isOk) {
+        // Delete cart items
+        for (const item of userCart) {
+          await window.dataSdk.delete(item);
+        }
+        
+        // Update user stats
+        const { doc, getDoc, setDoc } = window.firebaseUtils;
+        const userRef = doc(window.firebaseDb, 'users', currentUser.uid);
+        const userDoc = await getDoc(userRef);
+        if (userDoc.exists()) {
+          const userData = userDoc.data();
+          await setDoc(userRef, {
+            ...userData,
+            ordersCount: (userData.ordersCount || 0) + 1,
+            totalSpent: (userData.totalSpent || 0) + total,
+            points: (userData.points || 0) + Math.floor(total / 100)
+          });
+        }
+        
+        document.getElementById('orderReference').textContent = orderData.order_id;
+        document.getElementById('checkoutModal').classList.add('hidden');
+        document.getElementById('orderSuccessModal').classList.remove('hidden');
+      } else {
+        showToast('Order placement failed. Please try again.');
+      }
+      
+      btn.disabled = false;
+      btn.textContent = 'Place Order';
+    });
+    
+    // Checkout Modal Close
+    document.getElementById('closeCheckout').addEventListener('click', () => {
+      document.getElementById('checkoutModal').classList.add('hidden');
+    });
+    
+    document.getElementById('checkoutBackdrop').addEventListener('click', () => {
+      document.getElementById('checkoutModal').classList.add('hidden');
+    });
+    
+    // Order Success Modal Close
+    document.getElementById('closeSuccess').addEventListener('click', () => {
+      document.getElementById('orderSuccessModal').classList.add('hidden');
+      navigateToPage('home');
+    });
+    
+    document.getElementById('successBackdrop').addEventListener('click', () => {
+      document.getElementById('orderSuccessModal').classList.add('hidden');
+      navigateToPage('home');
+    });
+    
+    document.getElementById('profileBtn').addEventListener('click', openProfileModal);
+    
+    document.getElementById('closeProfile').addEventListener('click', () => {
+      document.getElementById('profileModal').classList.add('hidden');
+    });
+    
+    document.getElementById('profileBackdrop').addEventListener('click', () => {
+      document.getElementById('profileModal').classList.add('hidden');
+    });
+    
+    document.getElementById('shopNowBtn').addEventListener('click', () => {
+      navigateToPage('collections');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    
+    document.getElementById('brandNameLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      navigateToPage('home');
+    });
+    
+    // Initialize
+    initializeApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a50fe7154ca336c',t:'MTc2NDIzOTg4NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
